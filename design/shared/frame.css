@@ -1,0 +1,51 @@
+/* Moldura do celular e painel do protótipo (igual nas duas versões). */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  display: grid; place-items: center; min-height: 100vh;
+  background: var(--mesa, #0d0b18); color: var(--mesa-texto, #e8e4f5);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.mesa { display: flex; gap: 48px; align-items: center; padding: 32px 24px; }
+.painel { width: 260px; font: 14px/20px var(--f-texto, system-ui, sans-serif); color: var(--mesa-apoio, #b8b0d4); }
+.painel h1 { font: 600 20px/26px var(--f-titulo, system-ui, sans-serif); color: var(--mesa-texto, #fff); margin: 0 0 8px; }
+.painel p { margin: 0 0 16px; }
+.painel .linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.painel button.reiniciar { margin-top: 8px; font: inherit; color: inherit; background: none; border: 1px solid rgba(255, 255, 255, .25); border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.painel button.reiniciar:hover { border-color: rgba(255, 255, 255, .5); }
+.painel a { color: inherit; text-underline-offset: 3px; }
+
+.aparelho {
+  position: relative; width: 392px; height: 848px; border-radius: 52px; padding: 10px;
+  background: linear-gradient(160deg, #2a2733, #121019 60%, #22202b);
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .06) inset;
+}
+.tela {
+  position: relative; width: 100%; height: 100%; border-radius: 42px; overflow: hidden;
+  isolation: isolate; container-type: size;
+}
+.barra-status {
+  position: absolute; inset: 0 0 auto 0; height: 36px; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 26px 0; font: 600 14px/1 var(--f-texto, system-ui, sans-serif); color: var(--status, #fff); pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.barra-status .camera { position: absolute; left: 50%; top: 11px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #05040a; }
+.barra-status .icones { display: flex; gap: 6px; align-items: center; }
+.barra-gestos { position: absolute; left: 50%; bottom: 8px; width: 108px; height: 4px; margin-left: -54px; border-radius: 4px; background: var(--status, #fff); opacity: .55; z-index: 60; pointer-events: none; }
+
+/* Interruptor do painel (fora do app) */
+.chave { position: relative; width: 48px; height: 28px; flex: none; }
+.chave input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.chave span { position: absolute; inset: 0; border-radius: 999px; background: rgba(255, 255, 255, .18); transition: background .2s; pointer-events: none; }
+.chave span::after { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.chave input:checked + span { background: var(--mesa-ativo, #8b6cff); }
+.chave input:checked + span::after { transform: translateX(20px); }
+.chave input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  body { display: block; background: #000; }
+  .mesa { display: block; padding: 0; }
+  .painel { display: none; }
+  .aparelho { width: 100vw; height: 100dvh; border-radius: 0; padding: 0; background: none; box-shadow: none; }
+  .tela { border-radius: 0; }
+}
