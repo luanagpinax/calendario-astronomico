@@ -1,0 +1,6 @@
+# Arquivos locais do Claude Code e do Impeccable
+.claude/settings.local.json
+.claude/skills/impeccable/scripts/bin/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/hook.pending.json
