@@ -1,6 +1,6 @@
 # Estrelário · duas versões imersivas (29/12/2026)
 
-Duas propostas novas de design system e protótipo clicável, feitas com o Impeccable a pedido da Luana em 29/12/2026: roxo, violeta e lilás como cor principal, sensação de navegar pelo espaço, animações suaves e fluidas e navegação simples. A direção anterior, Noite violeta, continua guardada fora deste repositório e não foi alterada. A ideia é escolher uma das três.
+Duas propostas novas de design system e protótipo clicável, feitas com o Impeccable a pedido da Luana em 29/12/2026: roxo, violeta e lilás como cor principal, sensação de navegar pelo espaço, animações suaves e fluidas e navegação simples. A direção anterior, Noite violeta, continua guardada fora deste repositório e não foi alterada. **Escolhida: Versão B · Planetário** (Luana, 28/12/2026). O `DESIGN.md` dela está na raiz do repositório e é a fonte do design; a Versão A e a Noite violeta ficam só como referência.
 
 | | Versão A · Teto de estrelas | Versão B · Planetário |
 |---|---|---|
@@ -27,5 +27,3 @@ Fluxos clicáveis nas duas: Boas-vindas, Entrar (Google ou e-mail e senha, com e
 - `shared/core.js`: dados reais de 2027, cidades, fases da Lua, ícones e roteador, usados pelas duas.
 - `imagens/`: fotos e animações da NASA com crédito (`imagens/CREDITOS.md`). `fonts/`: fontes do Google Fonts (licença OFL).
 - Na raiz: `PRODUCT.md` (fatos do produto para o Impeccable) e `.impeccable/surfaces/` (a direção registrada de cada versão).
-
-Quando uma versão for escolhida, o `DESIGN.md` dela vai para a raiz do repositório e vira a fonte do design.

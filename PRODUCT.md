@@ -45,7 +45,7 @@ Celular Android, uma mão, telas curtas de consulta. À noite, ao ar livre, olho
 - Textos em português do Brasil.
 - Sensação pedida (Luana, 29/12/2026): imersivo, com animações suaves e fluidas, "como se estivesse flutuando"; disruptivo, mas com navegação simples e fácil; o usuário deve sentir que navega no espaço; textos (UX writing) adaptados a esse conceito.
 - Referências visuais da Luana (29/12/2026): três telas de apps espaciais (painel escuro com globo e dourado; seleção de planetas e roteiro em azul-noite com laranja; reserva de viagem com cartão de embarque). Servem como régua de acabamento, não como composição a copiar.
-- Direção anterior "Noite violeta" (28/12/2026) segue guardada em estrelario-uiux; as versões novas são alternativas para a Luana escolher.
+- Direção visual oficial: "Planetário", escolhida pela Luana em 28/12/2026 (ver DESIGN.md). "Teto de estrelas" e "Noite violeta" ficam só como referência.
 
 ## Evidence on Hand
 
