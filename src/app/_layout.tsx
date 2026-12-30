@@ -8,11 +8,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useFontesDoApp } from '@/hooks/useFontesDoApp';
 import { useLinksDeConta } from '@/hooks/useLinksDeConta';
+import { useLocalDaConta } from '@/hooks/useLocalDaConta';
 import { useSessaoStore } from '@/hooks/useSessaoStore';
 import { useSincronizarSessao } from '@/hooks/useSincronizarSessao';
 import { cores } from '@/theme';
@@ -30,17 +31,25 @@ function LinksDeConta() {
 export default function LayoutRaiz() {
   const fontesProntas = useFontesDoApp();
   const lendoSessao = useSincronizarSessao();
+  useLocalDaConta();
   const logado = useSessaoStore((s) => s.usuario !== null);
   const temLocal = useSessaoStore((s) => s.local !== null);
   const redefinindoSenha = useSessaoStore((s) => s.redefinindoSenha);
   const noApp = logado && !redefinindoSenha;
-  const pronto = fontesProntas && !lendoSessao;
+  const localConferido = useSessaoStore((s) => s.localConferido);
+  // Na abertura, a tela de abertura do Android espera também o local da conta,
+  // para quem já escolheu cair direto no Início, sem piscar Escolher local.
+  const pronto = fontesProntas && !lendoSessao && (!noApp || localConferido);
+  const [abriu, setAbriu] = useState(false);
 
   useEffect(() => {
-    if (pronto) SplashScreen.hideAsync();
-  }, [pronto]);
+    if (pronto && !abriu) {
+      setAbriu(true);
+      SplashScreen.hideAsync();
+    }
+  }, [pronto, abriu]);
 
-  if (!pronto) return null;
+  if (!abriu && !pronto) return null;
 
   return (
     <QueryClientProvider client={clienteDeDados}>
@@ -60,6 +69,7 @@ export default function LayoutRaiz() {
           <Stack.Protected guard={noApp && temLocal}>
             <Stack.Screen name="(abas)" />
             <Stack.Screen name="evento/[id]" />
+            <Stack.Screen name="trocar-local" />
           </Stack.Protected>
         </Stack>
         <LinksDeConta />

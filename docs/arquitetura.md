@@ -138,9 +138,23 @@ Regras:
 
 Jest com o preset `jest-expo`. Os testes ficam ao lado do código (`*.test.ts`) ou em `__tests__/`. Os cálculos de `services/astronomia/` são conferidos contra os horários da NASA (eclipses) e do USNO (fases da Lua) listados em `eventos-2027.md`, com tolerância de poucos minutos.
 
+## Exemplo: o local escolhido
+
+```
+src/app/escolher-local.tsx          rota da primeira escolha (conta sem local)
+src/app/trocar-local.tsx            mesma tela, com Voltar, para trocar depois
+src/pages/escolher-local/           View, estilo e ViewModel (GPS, busca, guardar)
+src/services/local/cidades.ts       busca e cidade mais próxima, na lista do IBGE
+src/services/local/gps.ts           permissão, posição aproximada e local do ponto
+src/services/local/fuso.ts          nome do fuso ("Brasília (UTC−3)") e hora no fuso
+src/services/local/localService.ts  guarda no aparelho e na conta (Supabase)
+src/hooks/useLocalDaConta.ts        procura o local da conta logo depois do login
+```
+
+Ao entrar, `useLocalDaConta` procura o local que a conta já tem. Enquanto procura, a tela de abertura do Android continua na frente (na abertura do app) ou Escolher local mostra "Abrindo o seu céu…" (logo depois do login). Se achar, as rotas protegidas levam ao Início; se não, a pessoa escolhe.
+
 ## Próximos passos que esta base deixa prontos
 
 - Trocar as telas provisórias pelas de verdade, seguindo o padrão do login.
 - Configurar o Supabase e o Google para o login funcionar de verdade (`docs/configurar-login.md`).
 - Desenhar o Domo de verdade (hoje é um degradê simples) e as abas no padrão do protótipo.
-- Guardar o local escolhido na conta da pessoa, no Supabase.

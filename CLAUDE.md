@@ -27,6 +27,7 @@ Fora por enquanto: mapa do céu, realidade aumentada, assinatura, iPhone.
 - Zustand para o estado do app e TanStack Query para os dados do Supabase (30/12/2026)
 - Estilo com StyleSheet do React Native, organizado como Sass + BEM, sempre com os tokens do `DESIGN.md` (30/12/2026)
 - Jest (preset `jest-expo`) para conferir os cálculos de eclipses e fases da Lua contra a NASA e o USNO (30/12/2026)
+- Busca de cidade com a lista dos 5.571 municípios do IBGE dentro do app (`src/services/local/dados/`, fonte em `FONTE.md`): funciona sem internet, sem chave e sem custo. Fuso de cada cidade pela Lei 12.876/2013 (30/12/2026)
 
 ## Arquitetura
 
@@ -57,6 +58,8 @@ Desenhado em 30/12/2026. Projeto do Supabase "Estrelário" criado em 30/12/2026 
 - Totalmente grátis no lançamento. Assinatura só em um segundo momento.
 - Login obrigatório antes de qualquer informação, com Google ou e-mail e senha; o mesmo e-mail é a mesma conta (Luana, 28/12/2026).
 - Como o login funciona (30/12/2026, detalhes em `docs/arquitetura.md`): Google pela janela do próprio Google com o Supabase, sem biblioteca nativa; confirmação de e-mail ligada no Supabase, que junta as contas com o mesmo e-mail; senha com pelo menos 8 caracteres; Esqueci a senha manda um link que abre a tela Senha nova no app.
+- Local por GPS: o app pede só a localização aproximada e guarda a posição arredondada para cerca de 1 km, nunca a exata (Luana, 30/12/2026). Na Play, conta como "local aproximado".
+- O local fica no aparelho e na conta (Supabase, tabela `locais_escolhidos`, do PR #27), e os horários saem no fuso dele.
 - O código do app é feito por tarefas do canal stella-dev, que entregam PRs para a Luana fazer merge (30/12/2026). Nada vai direto para a `main`.
 - Design: direção "Planetário" (`DESIGN.md`, `PRODUCT.md`, pasta `design/`). Usar a skill Impeccable em todo o desenvolvimento (pedido da Luana, 30/12/2026).
 - Nome "Estrelário" (checagem de 28/12/2026, preliminar, não é parecer jurídico):
