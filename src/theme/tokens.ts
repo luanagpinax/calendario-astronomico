@@ -40,6 +40,23 @@ export const cores = {
   veuFolha: 'rgba(3, 2, 12, 0.66)',
   /** Sombra do cartão da sessão. */
   sombra: 'rgba(0, 0, 0, 0.9)',
+  /** Véu do Detalhe que "baixa as luzes da sala" (DESIGN.md, Elevation & Depth). */
+  veuDoDetalhe: 'rgba(4, 3, 14, 0.38)',
+  // Corpos desenhados no Domo (valores do protótipo Planetário)
+  /** Parte clara da Lua. */
+  luaClara: '#EDE8FF',
+  /** Disco escuro da Lua sobre o céu. */
+  luaEscura: 'rgba(20, 16, 60, 0.9)',
+  /** Disco do Sol. */
+  sol: '#FFE9BF',
+  /** Halo do Sol e da Lua. */
+  haloDoSol: 'rgba(255, 214, 150, 0.55)',
+  haloDaLua: 'rgba(225, 215, 255, 0.4)',
+  /** Estrelas: brancas e lavanda. */
+  estrela: '#FFFFFF',
+  estrelaLavanda: '#C9BCFF',
+  /** Arco tracejado do evento no céu. */
+  arcoDoEvento: 'rgba(242, 239, 255, 0.35)',
   // Botão oficial do Google, tema escuro (diretrizes de marca do Google)
   googleFundo: '#131314',
   googleTexto: '#E3E3E3',

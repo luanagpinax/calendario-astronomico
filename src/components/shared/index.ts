@@ -1,3 +1,4 @@
+export * from './AvisoRapido';
 export * from './BotaoVoltar';
 export * from './DivisorOu';
 export * from './Domo';
@@ -5,3 +6,7 @@ export * from './IconeDaAba';
 export * from './LinhaDeAjuste';
 export * from './TelaDeConta';
 export * from './TelaEmConstrucao';
+export * from './DataEmCirculo';
+export * from './EtiquetaDeVisibilidade';
+export * from './ItemDeEvento';
+export * from './Lua';
