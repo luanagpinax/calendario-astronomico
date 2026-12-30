@@ -94,7 +94,16 @@ Faça estes testes nas telas de entrar, Início, Calendário, Detalhe e Ajustes.
 
 - [ ] Dá para ler as telas sem ofuscar, e o âmbar aparece só na ação principal de cada tela.
 
-## 7. Outros cuidados
+## 7. Tablet
+
+Se tiver um tablet (ou um celular dobrável aberto), instale nele também.
+
+- [ ] **Trilho lateral:** as abas aparecem na lateral esquerda, com o ícone e o nome embaixo, e a aba atual marcada.
+- [ ] **Em pé e deitado:** gire o tablet nas telas Início, Calendário e Detalhe. O céu ocupa a área ao lado do trilho, sem corte, e o evento, o Leste e o Oeste ficam no lugar.
+- [ ] **Leitura:** anote se textos e listas ficam largos demais para ler confortavelmente no tablet deitado.
+- [ ] **Tela dividida:** com o app em metade da tela, ele volta a usar a barra de baixo quando fica estreito.
+
+## 8. Outros cuidados
 
 - [ ] **Celular pequeno ou tela dividida:** se tiver, teste num aparelho de tela pequena, ou com o app em tela dividida. Nada essencial some.
 - [ ] **Voltar ao app depois de horas:** a data e o próximo evento estão atualizados, sem precisar fechar o app.
@@ -102,4 +111,4 @@ Faça estes testes nas telas de entrar, Início, Calendário, Detalhe e Ajustes.
 
 ## Depois do teste
 
-Junte as linhas de problema e mande na tarefa "Gerar a versão de teste Android e revisar no celular". As correções vão num PR novo. Ainda nesta tarefa, depois que todas as telas estiverem na `main`: o menu lateral em tablet e uma nova auditoria do Impeccable com o app rodando.
+Junte as linhas de problema e mande na tarefa "Gerar a versão de teste Android e revisar no celular". As correções vão num PR novo, junto com o que a auditoria do Impeccable ([`auditoria-impeccable.md`](auditoria-impeccable.md)) deixou para conferir no aparelho.
