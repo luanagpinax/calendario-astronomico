@@ -124,7 +124,7 @@ Como funciona, em linguagem simples:
 
 - **Forma de entrar.** O Supabase guarda em cada conta a lista de jeitos de entrar (`app_metadata.providers`). Como o mesmo e-mail é a mesma conta, pode aparecer "Google e e-mail e senha".
 - **Sair.** Primeiro o app apaga do celular o local guardado e os avisos agendados, depois encerra a sessão. Na conta nada muda: ao entrar de novo, o local volta do Supabase. Mesmo sem internet a pessoa sai deste celular.
-- **Excluir conta.** O app chama a função `excluir_minha_conta` do banco (`docs/banco-de-dados.md`). Ela só apaga a conta de quem chamou, e o perfil, o local, as preferências e os avisos somem junto. Só depois que o servidor confirma, o app apaga o que estava no celular e esquece a sessão. Se der erro, nada é apagado e a folha diz o porquê. Funciona assim que o banco estiver no ar com a migração do PR #27.
+- **Excluir conta.** O app chama a função `excluir_minha_conta` do banco (`docs/banco-de-dados.md`). Ela só apaga a conta de quem chamou, e o perfil, o local, as preferências e os avisos somem junto. Só depois que o servidor confirma, o app apaga o que estava no celular e esquece a sessão. Se der erro, nada é apagado e a folha diz o porquê. A função já está no projeto Supabase do Estrelário (PR #27); para funcionar no app, falta pôr o endereço e a chave publicável no `.env`.
 
 ## Estilo: StyleSheet no jeito Sass + BEM
 

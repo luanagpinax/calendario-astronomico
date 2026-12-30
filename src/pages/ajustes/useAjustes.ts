@@ -40,7 +40,8 @@ export function mensagemDoErroAoExcluir(erro: unknown): string {
   return (
     mensagemDoErro(erro, {
       'link-vencido': 'Sua sessão venceu. Saia da conta, entre de novo e tente excluir outra vez.',
-      'nao-configurado': 'A exclusão de conta ainda não está ligada nesta versão do app.',
+      // Só acontece se o app estiver sem o endereço do Supabase no .env.
+      'nao-configurado': 'O app não conseguiu falar com o servidor, então nada foi apagado. Tente de novo mais tarde.',
       'muitas-tentativas': 'Foram muitas tentativas seguidas. Espere um minuto e tente de novo.',
       desconhecido: 'Não deu para excluir a conta agora. Nada foi apagado. Tente de novo em alguns instantes.',
     }) ?? 'Não deu para excluir a conta agora. Nada foi apagado. Tente de novo em alguns instantes.'
