@@ -11,14 +11,33 @@ import * as WebBrowser from 'expo-web-browser';
 
 import { obterSupabase, SupabaseNaoConfigurado, supabaseConfigurado } from '../supabase/cliente';
 import { enderecoDeVolta, lerLinkDeConta, type TipoDeLink } from './linksDeConta';
-import { ErroDeLogin, type ContaCriada, type Usuario } from './tipos';
+import { ErroDeLogin, type ContaCriada, type FormaDeEntrar, type Usuario } from './tipos';
 
 // Fecha a janela do Google quando ela volta para o app (necessário no Android e na web).
 WebBrowser.maybeCompleteAuthSession();
 
+/**
+ * Formas de entrar da conta, lidas do que o Supabase guarda em app_metadata
+ * ("providers": ["email", "google"]). Provedores que o app não usa ficam de fora.
+ */
+export function formasDeEntrarDe(user: Pick<User, 'app_metadata'>): FormaDeEntrar[] {
+  const { providers, provider } = user.app_metadata ?? {};
+  const lista: unknown[] = Array.isArray(providers) ? providers : provider ? [provider] : [];
+  const formas: FormaDeEntrar[] = [];
+  if (lista.includes('google')) formas.push('google');
+  if (lista.includes('email')) formas.push('email');
+  return formas;
+}
+
 function paraUsuario(user: User): Usuario {
   const nome = user.user_metadata?.nome ?? user.user_metadata?.full_name ?? user.user_metadata?.name;
-  return { id: user.id, email: user.email ?? '', nome: typeof nome === 'string' ? nome : undefined };
+  const formas = formasDeEntrarDe(user);
+  return {
+    id: user.id,
+    email: user.email ?? '',
+    nome: typeof nome === 'string' ? nome : undefined,
+    ...(formas.length > 0 && { formasDeEntrar: formas }),
+  };
 }
 
 /** Traduz os erros do Supabase para códigos do app. As frases ficam nos ViewModels. */
@@ -50,7 +69,13 @@ export function traduzirErro(erro: unknown): ErroDeLogin {
     case 'provider_disabled':
     case 'email_provider_disabled':
     case 'signup_disabled':
+    // Erros do banco (PostgREST), como em excluirConta:
+    case 'PGRST202': // a função não existe: o banco ainda não recebeu a migração
       return new ErroDeLogin('nao-configurado', message);
+    case '42501': // o banco não reconheceu a pessoa como logada
+    case 'PGRST301': // sessão vencida
+    case 'PGRST303':
+      return new ErroDeLogin('link-vencido', message);
   }
   if (name === 'AuthRetryableFetchError' || message?.includes('Network request failed')) {
     return new ErroDeLogin('sem-conexao', message);
@@ -192,6 +217,25 @@ export function entrarComGoogle(): Promise<Usuario> {
 export async function sair(): Promise<void> {
   if (!supabaseConfigurado()) return;
   await obterSupabase().auth.signOut();
+}
+
+/**
+ * Exclui a conta de quem está logado e tudo o que é dela no servidor
+ * (perfil, local, preferências e avisos). Não dá para desfazer.
+ *
+ * Em linguagem simples: o app pede ao banco para rodar a função
+ * excluir_minha_conta (docs/banco-de-dados.md). Ela só apaga a conta de quem
+ * chamou, e as tabelas ligadas à conta apagam junto. Depois, o app esquece a
+ * sessão guardada no aparelho; o pedido de saída ao servidor não é feito porque
+ * a conta já não existe lá.
+ */
+export function excluirConta(): Promise<void> {
+  return tentar(async () => {
+    const supabase = obterSupabase();
+    const { error } = await supabase.rpc('excluir_minha_conta');
+    if (error) throw error;
+    await supabase.auth.signOut({ scope: 'local' });
+  });
 }
 
 /** Sessão guardada no aparelho, se houver. É ela que mantém a pessoa conectada ao reabrir o app. */

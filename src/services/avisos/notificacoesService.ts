@@ -65,7 +65,7 @@ export async function lerPermissao(): Promise<SituacaoDaPermissao> {
 
 /**
  * Mostra o pedido de permissão do Android. Só chamar depois da tela que explica
- * por que o app quer mandar notificações (permitir-avisos).
+ * por que o app quer mandar notificações (pages/permitir-avisos).
  */
 export async function pedirPermissao(): Promise<SituacaoDaPermissao> {
   try {

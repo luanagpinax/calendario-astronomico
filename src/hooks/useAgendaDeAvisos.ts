@@ -17,7 +17,6 @@ import {
   prepararNotificacoes,
   reagendarAvisos,
 } from '@/services/avisos/notificacoesService';
-import { esquecerAvisosNoAparelho } from '@/services/avisos/preferenciasService';
 
 import { useEventosParaAvisos } from './useEventosParaAvisos';
 import { usePermissaoDeAvisos } from './usePermissaoDeAvisos';
@@ -44,8 +43,8 @@ export function useAgendaDeAvisos(): void {
     ultimoUsuario.current = usuarioId;
     if (anterior && anterior !== usuarioId) {
       ultimaAgenda.current = null;
+      // Ajustes já apaga tudo ao sair; isto cobre também a sessão que expira sozinha.
       cancelarAvisos().catch(() => undefined);
-      esquecerAvisosNoAparelho(anterior).catch(() => undefined);
     }
   }, [usuarioId]);
 

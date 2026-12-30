@@ -7,9 +7,8 @@
  *   const frase = aviso.alternar();           // frase para o aviso rápido (snackbar), ou null
  *
  * Na primeira vez, antes do pedido do Android, abre a tela que explica as
- * notificações (permitir-avisos). Ela liga o aviso do evento se a pessoa continuar.
+ * notificações (pages/permitir-avisos). Ela liga o aviso do evento se a pessoa continuar.
  */
-import { useRouter } from 'expo-router';
 import { useCallback } from 'react';
 
 import { avisoLigado, rotuloDaAntecedencia, type EventoParaAviso } from '@/services/avisos';
@@ -18,8 +17,8 @@ import { useAvisosStore } from './useAvisosStore';
 import { usePreferenciasDeAvisos } from './usePreferenciasDeAvisos';
 
 export function useAvisoDoEvento(evento: Pick<EventoParaAviso, 'id' | 'categoria' | 'titulo'> | null) {
-  const router = useRouter();
   const permissao = useAvisosStore((s) => s.permissao);
+  const abrirPedidoDePermissao = useAvisosStore((s) => s.abrirPedidoDePermissao);
   const { preferencias, escolhas, definirAvisoDoEvento } = usePreferenciasDeAvisos();
   const ligado = evento ? avisoLigado(evento, preferencias, escolhas) : false;
   const antecedencia = rotuloDaAntecedencia[preferencias.antecedencia].toLowerCase();
@@ -31,14 +30,14 @@ export function useAvisoDoEvento(evento: Pick<EventoParaAviso, 'id' | 'categoria
       return `Aviso desligado para ${evento.titulo}.`;
     }
     if (permissao !== 'permitida' && permissao !== 'bloqueada') {
-      router.push({ pathname: '/permitir-avisos', params: { evento: evento.id } });
+      abrirPedidoDePermissao(evento.id);
       return null;
     }
     definirAvisoDoEvento(evento.id, true);
     return permissao === 'bloqueada'
       ? 'Aviso marcado, mas as notificações estão desligadas no Android.'
       : `Combinado. Te chamamos ${antecedencia} da sessão.`;
-  }, [evento, ligado, permissao, router, definirAvisoDoEvento, antecedencia]);
+  }, [evento, ligado, permissao, abrirPedidoDePermissao, definirAvisoDoEvento, antecedencia]);
 
   return {
     ligado,

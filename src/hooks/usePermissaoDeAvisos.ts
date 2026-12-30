@@ -39,7 +39,7 @@ export function usePermissaoDeAvisos() {
     };
   }, [definirPermissao]);
 
-  /** Mostra o pedido do Android. Use depois da tela que explica (permitir-avisos). */
+  /** Mostra o pedido do Android. Use depois da folha que explica (pages/permitir-avisos). */
   const pedir = useCallback(async () => {
     const situacao = await pedirPermissao();
     definirPermissao(situacao);

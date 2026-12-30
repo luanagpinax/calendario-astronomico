@@ -5,6 +5,7 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 
+import { useAvisosStore } from '@/hooks/useAvisosStore';
 import { useEventosParaAvisos } from '@/hooks/useEventosParaAvisos';
 import { usePermissaoDeAvisos } from '@/hooks/usePermissaoDeAvisos';
 import { usePreferenciasDeAvisos } from '@/hooks/usePreferenciasDeAvisos';
@@ -61,6 +62,7 @@ export function useAvisos() {
   const { permissao, abrirConfiguracoes } = usePermissaoDeAvisos();
   const { preferencias, escolhas, carregando, definirAntecedencia, definirTipo } = usePreferenciasDeAvisos();
   const { eventos, carregando: calculando } = useEventosParaAvisos();
+  const abrirPedidoDePermissao = useAvisosStore((s) => s.abrirPedidoDePermissao);
   const [mostrandoTodas, setMostrandoTodas] = useState(false);
 
   const sessoes = useMemo(
@@ -89,7 +91,7 @@ export function useAvisos() {
     definirTipo,
     abrirEvento: (id: string) => router.push({ pathname: '/evento/[id]', params: { id } }),
     verProximaSessao: () => router.navigate('/inicio'),
-    permitirNotificacoes: () => router.push('/permitir-avisos'),
+    permitirNotificacoes: () => abrirPedidoDePermissao(),
     abrirConfiguracoes,
   };
 }

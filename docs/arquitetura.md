@@ -108,6 +108,24 @@ Como funciona, em linguagem simples:
 - **Mesmo e-mail, mesma conta.** O Supabase junta sozinho as formas de entrar com o mesmo e-mail confirmado. Se alguém tenta criar conta com um e-mail que já existe, a tela avisa e manda entrar.
 - **Continuar logado.** O Supabase guarda a sessão no aparelho (AsyncStorage) e a renova enquanto o app está aberto. Ao reabrir, `useSincronizarSessao` lê essa sessão antes de esconder a tela de abertura.
 
+## Ajustes: sair e excluir conta
+
+Feito em 30/12/2026.
+
+```
+src/pages/ajustes/                  View, estilo e ViewModel da aba
+src/components/global/Folha         folha do Material 3 com véu, para confirmações
+src/components/shared/LinhaDeAjuste linha das listas de ajustes (também serve para Avisos)
+src/services/auth/authService.ts    excluirConta() e as formas de entrar da conta
+src/services/auth/dadosNoAparelho.ts apaga o local guardado no celular e os avisos agendados
+```
+
+Como funciona, em linguagem simples:
+
+- **Forma de entrar.** O Supabase guarda em cada conta a lista de jeitos de entrar (`app_metadata.providers`). Como o mesmo e-mail é a mesma conta, pode aparecer "Google e e-mail e senha".
+- **Sair.** Primeiro o app apaga do celular o local guardado e os avisos agendados, depois encerra a sessão. Na conta nada muda: ao entrar de novo, o local volta do Supabase. Mesmo sem internet a pessoa sai deste celular.
+- **Excluir conta.** O app chama a função `excluir_minha_conta` do banco (`docs/banco-de-dados.md`). Ela só apaga a conta de quem chamou, e o perfil, o local, as preferências e os avisos somem junto. Só depois que o servidor confirma, o app apaga o que estava no celular e esquece a sessão. Se der erro, nada é apagado e a folha diz o porquê. A função já está no projeto Supabase do Estrelário (PR #27); para funcionar no app, falta pôr o endereço e a chave publicável no `.env`.
+
 ## Estilo: StyleSheet no jeito Sass + BEM
 
 O React Native não tem CSS nem classes, então a convenção imita o Sass com BEM dentro do `StyleSheet.create`:
@@ -168,9 +186,10 @@ src/hooks/
   usePreferenciasDeAvisos.ts   escolhas da conta (TanStack Query), com mudança na hora
   usePermissaoDeAvisos.ts      permissão, relida quando o app volta das configurações
   useAvisoDoEvento.ts          botão "Avisar antes" para Início, Calendário e Detalhe
+  useAvisosStore.ts            permissão e folha aberta ou fechada (Zustand)
   useAgendaDeAvisos.ts         mantém as notificações em dia; montado no layout raiz
 src/pages/avisos/              aba Avisos: sessões marcadas, Quando avisar, Avisar sozinho
-src/pages/permitir-avisos/     folha que explica as notificações antes do pedido do Android
+src/pages/permitir-avisos/     folha (Folha do design system) que explica as notificações antes do pedido do Android; montada no layout raiz
 ```
 
 Como funciona, em linguagem simples:

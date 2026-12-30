@@ -17,6 +17,7 @@ import { useLinksDeConta } from '@/hooks/useLinksDeConta';
 import { useLocalDaConta } from '@/hooks/useLocalDaConta';
 import { useSessaoStore } from '@/hooks/useSessaoStore';
 import { useSincronizarSessao } from '@/hooks/useSincronizarSessao';
+import { PermitirAvisos } from '@/pages/permitir-avisos/PermitirAvisos';
 import { cores } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -77,14 +78,11 @@ export default function LayoutRaiz() {
             <Stack.Screen name="(abas)" />
             <Stack.Screen name="evento/[id]" />
             <Stack.Screen name="trocar-local" />
-            <Stack.Screen
-              name="permitir-avisos"
-              options={{ presentation: 'transparentModal', animation: 'slide_from_bottom', contentStyle: { backgroundColor: 'transparent' } }}
-            />
           </Stack.Protected>
         </Stack>
         <LinksDeConta />
         <AgendaDeAvisos />
+        <PermitirAvisos />
       </SafeAreaProvider>
     </QueryClientProvider>
   );
