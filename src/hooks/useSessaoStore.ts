@@ -18,13 +18,21 @@ export interface LocalEscolhido {
 interface EstadoDaSessao {
   usuario: Usuario | null;
   local: LocalEscolhido | null;
+  /**
+   * true depois que a pessoa abre o link de senha nova: ela já está logada,
+   * mas as rotas protegidas só mostram a tela Senha nova até ela trocar a senha.
+   */
+  redefinindoSenha: boolean;
   definirUsuario: (usuario: Usuario | null) => void;
   definirLocal: (local: LocalEscolhido | null) => void;
+  definirRedefinindoSenha: (redefinindo: boolean) => void;
 }
 
 export const useSessaoStore = create<EstadoDaSessao>()((set) => ({
   usuario: null,
   local: null,
-  definirUsuario: (usuario) => set(usuario ? { usuario } : { usuario: null, local: null }),
+  redefinindoSenha: false,
+  definirUsuario: (usuario) => set(usuario ? { usuario } : { usuario: null, local: null, redefinindoSenha: false }),
   definirLocal: (local) => set({ local }),
+  definirRedefinindoSenha: (redefinindoSenha) => set({ redefinindoSenha }),
 }));
