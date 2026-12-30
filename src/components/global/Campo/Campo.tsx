@@ -1,4 +1,4 @@
-import { useId, useState, type ComponentRef, type Ref } from 'react';
+import { useId, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { Pressable, Text, TextInput, View, type TextInputProps } from 'react-native';
 
 import { cores } from '@/theme';
@@ -13,12 +13,14 @@ export interface CampoProps extends Omit<TextInputProps, 'style'> {
   erro?: string;
   /** Campo de senha com o botão Mostrar / Ocultar. */
   senha?: boolean;
+  /** Ícone no começo da caixa, como a lupa da busca. Só decorativo. */
+  icone?: ReactNode;
   /** Para levar o foco a este campo, como do e-mail para a senha. */
   ref?: Ref<ReferenciaDoCampo>;
 }
 
 /** Campo de texto do design system (DESIGN.md, Campos). */
-export function Campo({ rotulo, erro, senha = false, onFocus, onBlur, ref, ...props }: CampoProps) {
+export function Campo({ rotulo, erro, senha = false, icone, onFocus, onBlur, ref, ...props }: CampoProps) {
   const [focado, setFocado] = useState(false);
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const idDoRotulo = useId();
@@ -29,6 +31,11 @@ export function Campo({ rotulo, erro, senha = false, onFocus, onBlur, ref, ...pr
         {rotulo}
       </Text>
       <View style={[estilos['campo__caixa'], focado && estilos['campo__caixa--focada'], !!erro && estilos['campo__caixa--com-erro']]}>
+        {icone && (
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+            {icone}
+          </View>
+        )}
         <TextInput
           ref={ref}
           accessibilityLabelledBy={idDoRotulo}
