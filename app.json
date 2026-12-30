@@ -10,6 +10,7 @@
     "icon": "./design/marca/icone/estrelario-icone-1024.png",
     "platforms": ["android"],
     "android": {
+      "package": "br.com.estrelario.app",
       "adaptiveIcon": {
         "foregroundImage": "./design/marca/icone/adaptativo-frente-1024.png",
         "backgroundImage": "./design/marca/icone/adaptativo-fundo-1024.png",
