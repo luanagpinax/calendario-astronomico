@@ -9,7 +9,7 @@ Em linguagem simples:
 
 ## 1. Supabase
 
-1. Crie o projeto do Estrelário em supabase.com (região São Paulo, `sa-east-1`, deixa tudo mais rápido no Brasil).
+1. O projeto do Estrelário já existe em supabase.com: "Estrelário", na organização Pina Dev, região São Paulo (criado em 30/12/2026, com o banco já aplicado; veja `docs/banco-de-dados.md`).
 2. Em **Project Settings > API**, copie a **Project URL** e a **Publishable key**. Copie o `.env.example` para `.env` e cole as duas ali.
 3. Em **Authentication > Sign In / Providers > Email**:
    - deixe **Confirm email** ligado. É ele que faz o "mesmo e-mail, mesma conta" funcionar com segurança: o Supabase só junta o login do Google com o de senha quando o e-mail foi confirmado;
