@@ -4,12 +4,14 @@
  * transforma erros em frases. A View (LoginPage.tsx) só desenha o que sai daqui.
  */
 import { useMutation } from '@tanstack/react-query';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 
+import { useEntrarComGoogle } from '@/hooks/useEntrarComGoogle';
 import { useSessaoStore } from '@/hooks/useSessaoStore';
-import { entrarComEmail, entrarComGoogle } from '@/services/auth/authService';
-import { ErroDeLogin, type CodigoDeErroDeLogin } from '@/services/auth/tipos';
+import { entrarComEmail } from '@/services/auth/authService';
+import { mensagemDoErro, mensagensDeErro, mensagensDosCampos } from '@/services/auth/mensagensDeErro';
+import { emailValido } from '@/services/auth/regras';
 
 export interface ErrosDoLogin {
   email?: string;
@@ -17,34 +19,28 @@ export interface ErrosDoLogin {
   geral?: string;
 }
 
-const formatoDeEmail = /^\S+@\S+\.\S+$/;
-
 /** Confere os campos antes de chamar o servidor. Sem erros, devolve {}. */
 export function validarLogin(email: string, senha: string): ErrosDoLogin {
   const erros: ErrosDoLogin = {};
-  if (!formatoDeEmail.test(email.trim())) erros.email = 'Digite um e-mail completo, como nome@exemplo.com.';
+  if (!emailValido(email)) erros.email = mensagensDosCampos.emailIncompleto;
   if (!senha) erros.senha = 'Digite sua senha.';
   return erros;
 }
 
-const mensagens: Record<CodigoDeErroDeLogin, string> = {
-  'credenciais-invalidas': 'E-mail ou senha não conferem. Confira e tente de novo.',
-  'email-nao-confirmado': 'Falta confirmar o seu e-mail. Abra o link que mandamos para ele e tente de novo.',
-  'sem-conexao': 'Sem conexão com a internet. Confira o sinal e tente de novo.',
-  'nao-configurado': 'Este jeito de entrar ainda não está ligado nesta versão do app.',
-  desconhecido: 'Não deu para entrar agora. Tente de novo em alguns instantes.',
-};
-
-export function mensagemDoErro(erro: unknown): string {
-  return mensagens[erro instanceof ErroDeLogin ? erro.codigo : 'desconhecido'];
+/** Aviso que chega de outra tela, como um link de senha nova que venceu. */
+function avisoInicial(aviso: string | undefined): string | undefined {
+  if (aviso === 'link-vencido') return mensagensDeErro['link-vencido'];
+  if (aviso === 'link-com-erro') return 'Não deu para abrir esse link. Peça um novo e tente de novo.';
+  return undefined;
 }
 
 export function useLogin() {
   const router = useRouter();
+  const parametros = useLocalSearchParams<{ email?: string; aviso?: string }>();
   const definirUsuario = useSessaoStore((s) => s.definirUsuario);
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(parametros.email ?? '');
   const [senha, setSenha] = useState('');
-  const [erros, setErros] = useState<ErrosDoLogin>({});
+  const [erros, setErros] = useState<ErrosDoLogin>(() => ({ geral: avisoInicial(parametros.aviso) }));
 
   // TanStack Query cuida do "enviando" e do erro de cada tentativa.
   const login = useMutation({
@@ -54,11 +50,7 @@ export function useLogin() {
     onError: (erro) => setErros({ geral: mensagemDoErro(erro) }),
   });
 
-  const loginGoogle = useMutation({
-    mutationFn: entrarComGoogle,
-    onSuccess: definirUsuario,
-    onError: (erro) => setErros({ geral: mensagemDoErro(erro) }),
-  });
+  const google = useEntrarComGoogle((geral) => setErros({ geral }));
 
   function alterarEmail(valor: string) {
     setEmail(valor);
@@ -81,15 +73,17 @@ export function useLogin() {
     senha,
     erros,
     enviando: login.isPending,
-    enviandoGoogle: loginGoogle.isPending,
+    enviandoGoogle: google.entrandoComGoogle,
     podeVoltar: router.canGoBack(),
     alterarEmail,
     alterarSenha,
     entrar,
     entrarComGoogle: () => {
       setErros({});
-      loginGoogle.mutate();
+      google.entrarComGoogle();
     },
+    // Leva o e-mail digitado para a folha, para a pessoa não digitar de novo.
+    esqueciASenha: () => router.push({ pathname: '/esqueci-a-senha', params: { email: email.trim() } }),
     irParaCriarConta: () => router.replace('/criar-conta'),
     voltar: () => router.back(),
   };

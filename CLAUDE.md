@@ -3,7 +3,7 @@
 App Android de calendário astronômico: mostra o que vai acontecer no céu da cidade da pessoa e avisa antes.
 Para qualquer pessoa, não só entusiastas. Prioridade: simples, fácil e rápido.
 
-Estado: definição aprovada em 27/12/2026. Base do app em Expo criada em 30/12/2026 (estrutura, tema, rotas, tela de login de exemplo e testes); as outras telas ainda são provisórias. O `index.html` da raiz é um esqueleto antigo de 2024, fora do app.
+Estado: definição aprovada em 27/12/2026. Base do app em Expo criada em 30/12/2026 (estrutura, tema, rotas e testes). Fluxo de conta completo no código em 30/12/2026 (abertura, entrar, criar conta, Google, esqueci a senha, senha nova, sessão salva), ainda sem Supabase e Google configurados; as outras telas ainda são provisórias. O `index.html` da raiz é um esqueleto antigo de 2024, fora do app.
 O repositório no GitHub ainda se chama `calendario-astronomico`.
 
 ## Primeira versão
@@ -43,7 +43,7 @@ Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login
 
 ## Banco de dados
 
-Desenhado em 30/12/2026. Explicação simples: `docs/banco-de-dados.md`. SQL em `supabase/migrations/`, testes em `supabase/tests/`, tipos em `src/services/supabase/banco.types.ts`.
+Desenhado em 30/12/2026. Projeto do Supabase "Estrelário" criado em 30/12/2026 na organização Pina Dev (plano grátis, região São Paulo, ref `wanfjcejmomzsekvknuq`), com a migração inicial aplicada. O projeto Supabase "Viaggiare" é de outro app e não deve ser usado. Explicação simples: `docs/banco-de-dados.md`. SQL em `supabase/migrations/`, testes em `supabase/tests/`, tipos em `src/services/supabase/banco.types.ts`.
 
 - Tabelas: `perfis` (nome), `locais_escolhidos` (um local por conta), `preferencias_avisos` (antecedência e tipos que entram sozinhos), `avisos_por_evento` (ligado ou desligado evento por evento). Os eventos não ficam no banco.
 - Regras de acesso (RLS) em todas as tabelas: cada pessoa só vê e muda as próprias linhas; sem conta, nada.
@@ -56,6 +56,7 @@ Desenhado em 30/12/2026. Explicação simples: `docs/banco-de-dados.md`. SQL em 
 
 - Totalmente grátis no lançamento. Assinatura só em um segundo momento.
 - Login obrigatório antes de qualquer informação, com Google ou e-mail e senha; o mesmo e-mail é a mesma conta (Luana, 28/12/2026).
+- Como o login funciona (30/12/2026, detalhes em `docs/arquitetura.md`): Google pela janela do próprio Google com o Supabase, sem biblioteca nativa; confirmação de e-mail ligada no Supabase, que junta as contas com o mesmo e-mail; senha com pelo menos 8 caracteres; Esqueci a senha manda um link que abre a tela Senha nova no app.
 - O código do app é feito por tarefas do canal stella-dev, que entregam PRs para a Luana fazer merge (30/12/2026). Nada vai direto para a `main`.
 - Design: direção "Planetário" (`DESIGN.md`, `PRODUCT.md`, pasta `design/`). Usar a skill Impeccable em todo o desenvolvimento (pedido da Luana, 30/12/2026).
 - Nome "Estrelário" (checagem de 28/12/2026, preliminar, não é parecer jurídico):
@@ -86,6 +87,5 @@ Contas pessoais do Google Play criadas após 13/11/2023 exigem teste fechado com
 
 - Decidir se mantém o nome "Estrelário" depois de consultar um profissional sobre o risco da classe 41
 - Escolher o identificador do app na Google Play (ex.: `com.algumacoisa.estrelario`): fica fixo depois da primeira publicação, então depende da decisão do nome
-- Configurar o login com Google (projeto no Google Cloud ligado ao Supabase)
-- Criar o projeto do Supabase do Estrelário e aplicar a migração (o projeto Supabase já conectado é do Viaggiare e não deve ser usado)
+- Configurar o Supabase e o Google para o login funcionar (passo a passo em `docs/configurar-login.md`), incluindo um serviço de e-mail próprio antes do teste fechado
 - Página na web para pedir exclusão de conta sem o app (exigência da Google Play)

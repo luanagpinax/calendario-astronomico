@@ -31,7 +31,8 @@
         {
           "color": "#8E6BFF"
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

@@ -66,22 +66,23 @@ Duas coisas para lembrar:
 - Toda tabela nova com dados da pessoa precisa da mesma ligação com `on delete cascade` e das mesmas regras de acesso.
 - A Google Play também pede um endereço na web onde alguém possa pedir a exclusão sem o app (por exemplo, uma página com um formulário ou um e-mail de contato). Isso fica para a etapa de publicação.
 
-## Como pôr no ar
+## O projeto no Supabase
 
-Ainda não existe projeto do Supabase para o Estrelário. O projeto conectado hoje é de outro app e não deve ser usado.
+O projeto "Estrelário" foi criado em 30/12/2026 na organização Pina Dev (plano grátis), região São Paulo (`sa-east-1`), e a migração inicial já está aplicada nele. O projeto "Viaggiare", na mesma organização, é de outro app e não deve ser usado aqui.
 
-1. Criar um projeto novo no Supabase (região São Paulo, `sa-east-1`, fica mais perto das pessoas).
-2. Aplicar a migração. Pelo terminal, na pasta do app:
-   ```sh
-   npx supabase login
-   npx supabase link --project-ref <id do projeto>
-   npx supabase db push
-   ```
-   Ou colar o conteúdo de `supabase/migrations/20261230030107_estrutura_inicial.sql` no SQL Editor do painel.
-3. Copiar o endereço e a chave publicável (Project Settings > API) para o `.env`, seguindo o `.env.example`.
-4. Opcional: gerar os tipos de novo com `npx supabase gen types typescript --linked > src/services/supabase/banco.types.ts`.
+- Endereço da API: `https://wanfjcejmomzsekvknuq.supabase.co`
+- A chave publicável está em **Project Settings > API**. Copie o `.env.example` para `.env` e cole o endereço e a chave ali.
+- No plano grátis, o Supabase pausa o projeto depois de uma semana sem uso. Basta abrir o painel e reativar.
 
-Mudanças futuras no banco viram novos arquivos em `supabase/migrations/` (`npx supabase migration new <nome>`). Um arquivo que já foi aplicado nunca é editado.
+Mudanças futuras no banco viram novos arquivos em `supabase/migrations/` (`npx supabase migration new <nome>`), aplicados com:
+
+```sh
+npx supabase login
+npx supabase link --project-ref wanfjcejmomzsekvknuq
+npx supabase db push
+```
+
+Um arquivo que já foi aplicado nunca é editado. Para gerar os tipos de novo: `npx supabase gen types typescript --linked > src/services/supabase/banco.types.ts`.
 
 ## Testes
 
