@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Estrelário",
+    "slug": "estrelario",
+    "scheme": "estrelario",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#07061A",
+    "platforms": ["android"],
+    "android": {
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#07061A"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O Estrelário usa a sua localização para mostrar o céu da sua cidade e os horários certos de cada evento."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#8E6BFF"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

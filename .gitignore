@@ -4,3 +4,25 @@
 .impeccable/config.local.json
 .impeccable/hook.cache.json
 .impeccable/hook.pending.json
+
+# Expo / React Native
+node_modules/
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+# Pastas nativas geradas pelo "expo prebuild" (o projeto usa as geradas na hora)
+/android
+/ios
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+npm-debug.*
+
+# Segredos e configuração local
+.env
+.env*.local
+coverage/
