@@ -34,6 +34,8 @@ export const cores = {
   violetaHalo: 'rgba(142, 107, 255, 0.22)',
   /** Fundo dos botões redondos sobre o céu: zênite a 55%. */
   veuCeu: 'rgba(11, 10, 36, 0.55)',
+  /** Plateia transparente: início do degradê que apoia o texto da abertura sobre o domo. */
+  plateiaTransparente: 'rgba(7, 6, 26, 0)',
   /** Sombra do cartão da sessão. */
   sombra: 'rgba(0, 0, 0, 0.9)',
   // Botão oficial do Google, tema escuro (diretrizes de marca do Google)
