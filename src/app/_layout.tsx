@@ -1,6 +1,7 @@
 /**
  * Layout raiz: carrega fontes, lê a sessão e protege as rotas.
  * Login obrigatório: sem conta, só as telas de (auth) existem.
+ * Depois do link de senha nova, só a tela Senha nova.
  * Com conta e sem local, só Escolher local. Com os dois, o app.
  */
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -11,6 +12,7 @@ import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useFontesDoApp } from '@/hooks/useFontesDoApp';
+import { useLinksDeConta } from '@/hooks/useLinksDeConta';
 import { useLocalDaConta } from '@/hooks/useLocalDaConta';
 import { useSessaoStore } from '@/hooks/useSessaoStore';
 import { useSincronizarSessao } from '@/hooks/useSincronizarSessao';
@@ -20,16 +22,24 @@ SplashScreen.preventAutoHideAsync();
 
 const clienteDeDados = new QueryClient();
 
+/** Atende os links de conta (confirmar e-mail, senha nova) depois que a navegação existe. */
+function LinksDeConta() {
+  useLinksDeConta();
+  return null;
+}
+
 export default function LayoutRaiz() {
   const fontesProntas = useFontesDoApp();
   const lendoSessao = useSincronizarSessao();
   useLocalDaConta();
   const logado = useSessaoStore((s) => s.usuario !== null);
   const temLocal = useSessaoStore((s) => s.local !== null);
+  const redefinindoSenha = useSessaoStore((s) => s.redefinindoSenha);
+  const noApp = logado && !redefinindoSenha;
   const localConferido = useSessaoStore((s) => s.localConferido);
   // Na abertura, a tela de abertura do Android espera também o local da conta,
   // para quem já escolheu cair direto no Início, sem piscar Escolher local.
-  const pronto = fontesProntas && !lendoSessao && (!logado || localConferido);
+  const pronto = fontesProntas && !lendoSessao && (!noApp || localConferido);
   const [abriu, setAbriu] = useState(false);
 
   useEffect(() => {
@@ -50,15 +60,19 @@ export default function LayoutRaiz() {
           <Stack.Protected guard={!logado}>
             <Stack.Screen name="(auth)" />
           </Stack.Protected>
-          <Stack.Protected guard={logado && !temLocal}>
+          <Stack.Protected guard={logado && redefinindoSenha}>
+            <Stack.Screen name="redefinir-senha" />
+          </Stack.Protected>
+          <Stack.Protected guard={noApp && !temLocal}>
             <Stack.Screen name="escolher-local" />
           </Stack.Protected>
-          <Stack.Protected guard={logado && temLocal}>
+          <Stack.Protected guard={noApp && temLocal}>
             <Stack.Screen name="(abas)" />
             <Stack.Screen name="evento/[id]" />
             <Stack.Screen name="trocar-local" />
           </Stack.Protected>
         </Stack>
+        <LinksDeConta />
       </SafeAreaProvider>
     </QueryClientProvider>
   );

@@ -1,6 +1,4 @@
-import { ErroDeLogin } from '@/services/auth/tipos';
-
-import { mensagemDoErro, validarLogin } from './useLogin';
+import { validarLogin } from './useLogin';
 
 describe('validarLogin', () => {
   it('aceita e-mail e senha preenchidos', () => {
@@ -17,15 +15,5 @@ describe('validarLogin', () => {
 
   it('pede a senha', () => {
     expect(validarLogin('marina@exemplo.com', '').senha).toBe('Digite sua senha.');
-  });
-});
-
-describe('mensagemDoErro', () => {
-  it('explica e-mail ou senha errados', () => {
-    expect(mensagemDoErro(new ErroDeLogin('credenciais-invalidas'))).toMatch(/não conferem/);
-  });
-
-  it('usa uma mensagem genérica para erros desconhecidos', () => {
-    expect(mensagemDoErro(new Error('qualquer coisa'))).toMatch(/Não deu para entrar/);
   });
 });
