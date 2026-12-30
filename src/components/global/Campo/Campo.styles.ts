@@ -48,7 +48,7 @@ export const estilos = StyleSheet.create({
   // Modificadores
   'campo__caixa--focada': {
     borderColor: cores.texto,
-    boxShadow: [{ offsetX: 0, offsetY: 0, blurRadius: 0, spreadDistance: 4, color: 'rgba(142, 107, 255, 0.22)' }],
+    boxShadow: [{ offsetX: 0, offsetY: 0, blurRadius: 0, spreadDistance: 4, color: cores.violetaHalo }],
   },
   'campo__caixa--com-erro': {
     borderColor: cores.erro,

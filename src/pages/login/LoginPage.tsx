@@ -3,10 +3,11 @@
  * Referência visual: protótipo Planetário, tela "Entrar".
  */
 import { MaterialIcons } from '@expo/vector-icons';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, View } from 'react-native';
+import { useRef } from 'react';
+import { KeyboardAvoidingView, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Botao, Campo, Texto } from '@/components/global';
+import { Botao, Campo, Texto, type ReferenciaDoCampo } from '@/components/global';
 import { Domo } from '@/components/shared';
 import { cores } from '@/theme';
 
@@ -17,9 +18,10 @@ export default function LoginPage() {
   const vm = useLogin();
   const margens = useSafeAreaInsets();
   const ocupado = vm.enviando || vm.enviandoGoogle;
+  const campoSenha = useRef<ReferenciaDoCampo>(null);
 
   return (
-    <KeyboardAvoidingView style={estilos['login']} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={estilos['login']} behavior="padding">
       <ScrollView contentContainerStyle={{ paddingBottom: margens.bottom + 24 }} keyboardShouldPersistTaps="handled">
         <Domo contexto="conta">
           {vm.podeVoltar && (
@@ -75,8 +77,11 @@ export default function LoginPage() {
               autoComplete="email"
               textContentType="emailAddress"
               returnKeyType="next"
+              submitBehavior="submit"
+              onSubmitEditing={() => campoSenha.current?.focus()}
             />
             <Campo
+              ref={campoSenha}
               rotulo="Senha"
               senha
               value={vm.senha}

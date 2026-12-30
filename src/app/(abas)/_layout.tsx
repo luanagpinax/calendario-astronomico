@@ -1,14 +1,13 @@
 /**
- * Barra de 4 abas (Material 3). Provisória no visual: a versão final segue
- * o protótipo, com a pílula violeta (#2E2378) na aba ativa e o céu girando na troca.
+ * Barra de 4 abas (Material 3), com a pílula violeta na aba ativa.
+ * Ainda falta o céu girando na troca de aba e o trilho lateral em tablets.
  */
-import { MaterialIcons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
-import type { ComponentProps } from 'react';
 
+import { IconeDaAba, type NomeDoIcone } from '@/components/shared';
 import { cores, fontes } from '@/theme';
 
-type NomeDoIcone = ComponentProps<typeof MaterialIcons>['name'];
+export const unstable_settings = { initialRouteName: 'inicio' };
 
 const abas: { nome: string; titulo: string; icone: NomeDoIcone }[] = [
   { nome: 'inicio', titulo: 'Início', icone: 'home' },
@@ -17,18 +16,16 @@ const abas: { nome: string; titulo: string; icone: NomeDoIcone }[] = [
   { nome: 'ajustes', titulo: 'Ajustes', icone: 'settings' },
 ];
 
-export const unstable_settings = { initialRouteName: 'inicio' };
-
 export default function LayoutDasAbas() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         sceneStyle: { backgroundColor: cores.plateia },
-        tabBarStyle: { backgroundColor: cores.superficie, borderTopColor: cores.linha },
+        tabBarStyle: { backgroundColor: cores.superficie, borderTopColor: cores.linha, height: 80, paddingTop: 12 },
         tabBarActiveTintColor: cores.texto,
         tabBarInactiveTintColor: cores.apoio,
-        tabBarLabelStyle: { fontFamily: fontes.textoSemiBold, fontSize: 12 },
+        tabBarLabelStyle: { fontFamily: fontes.textoSemiBold, fontSize: 12, marginTop: 4 },
       }}
     >
       {abas.map(({ nome, titulo, icone }) => (
@@ -37,7 +34,7 @@ export default function LayoutDasAbas() {
           name={nome}
           options={{
             title: titulo,
-            tabBarIcon: ({ color, size }) => <MaterialIcons name={icone} color={color as string} size={size} />,
+            tabBarIcon: ({ focused }) => <IconeDaAba nome={icone} ativo={focused} />,
           }}
         />
       ))}

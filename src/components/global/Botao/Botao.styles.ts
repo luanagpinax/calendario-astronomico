@@ -32,7 +32,7 @@ export const estilos = StyleSheet.create({
     backgroundColor: cores.ambar,
   },
   'botao--ligado': {
-    backgroundColor: 'rgba(255, 184, 92, 0.1)',
+    backgroundColor: cores.ambarVeu,
     borderWidth: 1.5,
     borderColor: cores.ambar,
   },
