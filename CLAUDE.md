@@ -72,6 +72,8 @@ Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login
 
 Contas pessoais do Google Play criadas após 13/11/2023 exigem teste fechado com 12 pessoas por 14 dias seguidos.
 
+Builds pelo EAS (`eas.json`, 30/12/2026): perfil `preview` gera o `.apk` de teste e `production` o `.aab` da loja, com número de versão guardado no Expo e as variáveis do Supabase nos ambientes do Expo. Passo a passo em `docs/versao-de-teste.md`; roteiro de revisão no celular em `docs/roteiro-teste-celular.md`. Nenhum build nem projeto no Expo foi criado ainda (usam a conta da Luana).
+
 ## Pendências
 
 - Decidir se mantém o nome "Estrelário" depois de consultar um profissional sobre o risco da classe 41

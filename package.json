@@ -6,6 +6,8 @@
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
+    "build:teste": "eas build --platform android --profile preview",
+    "build:loja": "eas build --platform android --profile production",
     "test": "jest",
     "typecheck": "tsc --noEmit"
   },
