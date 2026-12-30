@@ -41,6 +41,7 @@ Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login
 - Estilos em BEM: chaves `'bloco'`, `'bloco__elemento'`, `'bloco--modificador'`; tokens no lugar de valores soltos; mixins de `@/theme/mixins` no lugar de `@include`.
 - Login obrigatório feito com rotas protegidas: sem conta, só Abrir, Entrar e Criar conta; com conta e sem local, Escolher local; depois, as abas Início, Calendário, Avisos, Ajustes e o Detalhe do evento.
 - Chaves do Supabase só no `.env` (modelo em `.env.example`), nunca no Git.
+- Tablet (30/12/2026): em janelas de 600 dp ou mais, a barra de abas vira o trilho lateral do Material 3 (`src/hooks/useClasseDaJanela.ts`, pela largura da janela). O Domo mede a própria largura. Última auditoria do Impeccable em `docs/auditoria-impeccable.md` (16/20).
 - Telas do céu (30/12/2026): o Domo mostra o astro onde ele está de verdade no céu do local e a cor do céu pela altura do Sol; só a cobertura do Sol no eclipse é simulada, e a tela diz isso. O destaque do Início é o próximo evento visível daqui que não é fase comum da Lua. Chuvas de meteoros fracas ficam fora das listas.
 - Motor de eventos em `src/services/astronomia/` (regras em `docs/motor-de-eventos.md`): superlua pela regra de Nolle (10% mais próximos da faixa perigeu–apogeu); chuva de meteoros "boa" com radiante acima de 30°, 10 ou mais meteoros por hora e sem Lua clara; tabela de chuvas refeita todo ano com a IMO (30/12/2026).
 

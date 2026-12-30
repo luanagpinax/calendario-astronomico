@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { memo, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Animated, Easing, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Circle, Defs, G, Line, Path, RadialGradient, Stop } from 'react-native-svg';
@@ -46,10 +46,14 @@ const silhueta = caminhoDaSilhueta();
  * O Domo (componente de assinatura): céu do local pela hora, estrelas girando
  * em volta do polo sul celeste, silhueta genérica de cidade no horizonte e,
  * quando há evento, o arco dele e o astro na posição calculada.
- * É decorativo para o TalkBack: as telas dizem em texto o que ele mostra.
+ * O desenho é decorativo para o TalkBack (as telas dizem em texto o que ele mostra);
+ * os filhos, como o botão de voltar, continuam alcançáveis.
  */
 export function Domo({ contexto, alturaDoSol = -30, astro, trajeto, rotulo, children }: DomoProps) {
-  const { width: largura, height: alturaDaTela } = useWindowDimensions();
+  const { width: larguraDaJanela, height: alturaDaTela } = useWindowDimensions();
+  // Largura do próprio domo: no tablet, o trilho de abas ocupa a lateral e o céu fica mais estreito que a janela.
+  const [larguraMedida, setLarguraMedida] = useState<number | null>(null);
+  const largura = larguraMedida ?? larguraDaJanela;
   const margens = useSafeAreaInsets();
   const reduzir = useReduzirMovimento();
   // "faixa": altura fixa de 124 dp nas abas Calendário, Avisos e Ajustes (já conta a barra de status).
@@ -60,25 +64,28 @@ export function Domo({ contexto, alturaDoSol = -30, astro, trajeto, rotulo, chil
   const mostraEvento = astro !== undefined && altura > 160;
 
   return (
-    <View style={[estilos['domo'], { height: altura }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <LinearGradient colors={[ceu.zenite, ceu.meio, ceu.horizonte]} locations={[0, 0.7, 1]} style={estilos['domo__ceu']} />
-      <CeuEstrelado largura={largura} altura={altura} opacidade={Math.max(0, 1 - ceu.claridade * 1.15)} parado={reduzir} />
-      <LinearGradient colors={[cores.plateiaTransparente, ceu.horizonte]} style={estilos['domo__bruma']} />
+    <View style={[estilos['domo'], { height: altura }]} onLayout={(e) => setLarguraMedida(e.nativeEvent.layout.width)}>
+      {/* O desenho é decorativo e fica fora do TalkBack; os botões passados como filhos continuam alcançáveis. */}
+      <View style={estilos['domo__desenho']} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <LinearGradient colors={[ceu.zenite, ceu.meio, ceu.horizonte]} locations={[0, 0.7, 1]} style={estilos['domo__ceu']} />
+        <CeuEstrelado largura={largura} altura={altura} opacidade={Math.max(0, 1 - ceu.claridade * 1.15)} parado={reduzir} />
+        <LinearGradient colors={[cores.plateiaTransparente, ceu.horizonte]} style={estilos['domo__bruma']} />
 
-      {mostraEvento && (
-        <CorpoDoEvento astro={astro} trajeto={trajeto} largura={largura} altura={altura} topo={topo} corDoCeu={ceu.meio} rotulo={rotulo} />
-      )}
+        {mostraEvento && (
+          <CorpoDoEvento astro={astro} trajeto={trajeto} largura={largura} altura={altura} topo={topo} corDoCeu={ceu.meio} rotulo={rotulo} />
+        )}
 
-      <Svg width={largura} height={ALTURA_DA_SILHUETA} viewBox="0 0 400 78" preserveAspectRatio="none" style={estilos['domo__silhueta']}>
-        <Path d={silhueta} fill={cores.plateia} />
-      </Svg>
+        <Svg width={largura} height={ALTURA_DA_SILHUETA} viewBox="0 0 400 78" preserveAspectRatio="none" style={estilos['domo__silhueta']}>
+          <Path d={silhueta} fill={cores.plateia} />
+        </Svg>
 
-      {mostraEvento && contexto !== 'faixa' && (
-        <View style={[estilos['domo__pontos'], { top: altura - 22 }]}>
-          <Text style={estilos['domo__ponto']}>Oeste</Text>
-          <Text style={estilos['domo__ponto']}>Leste</Text>
-        </View>
-      )}
+        {mostraEvento && contexto !== 'faixa' && (
+          <View style={[estilos['domo__pontos'], { top: altura - 22 }]}>
+            <Text style={estilos['domo__ponto']}>Oeste</Text>
+            <Text style={estilos['domo__ponto']}>Leste</Text>
+          </View>
+        )}
+      </View>
       {children}
     </View>
   );

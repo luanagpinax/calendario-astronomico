@@ -12,6 +12,10 @@ export const estilos = StyleSheet.create({
   },
 
   // Elementos
+  /** Camadas decorativas (céu, estrelas, evento, silhueta), escondidas do TalkBack. */
+  'domo__desenho': {
+    ...StyleSheet.absoluteFill,
+  },
   'domo__ceu': {
     ...StyleSheet.absoluteFill,
   },

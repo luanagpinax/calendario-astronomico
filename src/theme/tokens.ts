@@ -91,6 +91,10 @@ export const medidas = {
   margemLateral: 20,
   /** Faixa de céu no topo das abas Calendário, Avisos e Ajustes (DESIGN.md, Layout). */
   faixaDoDomo: 124,
+  /** Altura da barra de abas no celular (Material 3: 80 dp). */
+  barraDeAbas: 80,
+  /** Largura do trilho de abas em tablets (Material 3: 80 dp). */
+  trilhoDeAbas: 80,
   /** Linha da lista de ajustes. */
   linhaDeAjuste: 64,
   /** Círculo da data nas listas de eventos (DESIGN.md, Layout). */
