@@ -1,8 +1,13 @@
+/** Jeitos de entrar na conta. Com o mesmo e-mail, a mesma conta pode ter os dois. */
+export type FormaDeEntrar = 'google' | 'email';
+
 /** Pessoa logada, no formato que o app usa (sem os detalhes do Supabase). */
 export interface Usuario {
   id: string;
   email: string;
   nome?: string;
+  /** Formas de entrar ligadas a esta conta, mostradas em Ajustes. */
+  formasDeEntrar?: FormaDeEntrar[];
 }
 
 export type CodigoDeErroDeLogin =

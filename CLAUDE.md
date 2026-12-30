@@ -61,6 +61,7 @@ Desenhado em 30/12/2026. Projeto do Supabase "Estrelário" criado em 30/12/2026 
 - Como o login funciona (30/12/2026, detalhes em `docs/arquitetura.md`): Google pela janela do próprio Google com o Supabase, sem biblioteca nativa; confirmação de e-mail ligada no Supabase, que junta as contas com o mesmo e-mail; senha com pelo menos 8 caracteres; Esqueci a senha manda um link que abre a tela Senha nova no app.
 - Local por GPS: o app pede só a localização aproximada e guarda a posição arredondada para cerca de 1 km, nunca a exata (Luana, 30/12/2026). Na Play, conta como "local aproximado".
 - O local fica no aparelho e na conta (Supabase, tabela `locais_escolhidos`, do PR #27), e os horários saem no fuso dele.
+- Ajustes (30/12/2026): Céu projetado (leva a Trocar local), fuso, nome e e-mail, forma de entrar (Google, e-mail e senha ou os dois), Sair da conta e Excluir conta, cada um com confirmação numa folha. Sair e Excluir apagam do celular o local guardado e os avisos agendados. Excluir chama a função `excluir_minha_conta` do banco, que apaga a conta e todos os dados dela (exigência da Google Play).
 - O código do app é feito por tarefas do canal stella-dev, que entregam PRs para a Luana fazer merge (30/12/2026). Nada vai direto para a `main`.
 - Design: direção "Planetário" (`DESIGN.md`, `PRODUCT.md`, pasta `design/`). Usar a skill Impeccable em todo o desenvolvimento (pedido da Luana, 30/12/2026).
 - Nome "Estrelário" (checagem de 28/12/2026, preliminar, não é parecer jurídico):
