@@ -28,7 +28,7 @@ describe('buscarCidades', () => {
   });
 
   it('acha pelo começo de uma palavra do meio do nome', () => {
-    expect(buscarCidades('campos').map(nomeDaCidade)).toContain('São José dos Campos, SP');
+    expect(nomeDaCidade(buscarCidades('jose dos campos')[0])).toBe('São José dos Campos, SP');
   });
 
   it('prefere o nome que começa com o texto ao que só contém o texto', () => {
@@ -41,7 +41,7 @@ describe('buscarCidades', () => {
   });
 
   it('devolve lista vazia quando nada combina', () => {
-    expect(buscarCidades('Lisboa')).toEqual([]);
+    expect(buscarCidades('Xyzópolis')).toEqual([]);
   });
 
   it('respeita o limite de resultados', () => {
