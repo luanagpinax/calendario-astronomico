@@ -11,6 +11,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useAgendaDeAvisos } from '@/hooks/useAgendaDeAvisos';
 import { useFontesDoApp } from '@/hooks/useFontesDoApp';
 import { useLinksDeConta } from '@/hooks/useLinksDeConta';
 import { useLocalDaConta } from '@/hooks/useLocalDaConta';
@@ -25,6 +26,12 @@ const clienteDeDados = new QueryClient();
 /** Atende os links de conta (confirmar e-mail, senha nova) depois que a navegação existe. */
 function LinksDeConta() {
   useLinksDeConta();
+  return null;
+}
+
+/** Mantém as notificações dos avisos em dia e abre o evento de um aviso tocado. */
+function AgendaDeAvisos() {
+  useAgendaDeAvisos();
   return null;
 }
 
@@ -70,9 +77,14 @@ export default function LayoutRaiz() {
             <Stack.Screen name="(abas)" />
             <Stack.Screen name="evento/[id]" />
             <Stack.Screen name="trocar-local" />
+            <Stack.Screen
+              name="permitir-avisos"
+              options={{ presentation: 'transparentModal', animation: 'slide_from_bottom', contentStyle: { backgroundColor: 'transparent' } }}
+            />
           </Stack.Protected>
         </Stack>
         <LinksDeConta />
+        <AgendaDeAvisos />
       </SafeAreaProvider>
     </QueryClientProvider>
   );

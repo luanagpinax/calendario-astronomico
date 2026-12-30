@@ -36,6 +36,8 @@ export const cores = {
   veuCeu: 'rgba(11, 10, 36, 0.55)',
   /** Plateia transparente: início do degradê que apoia o texto da abertura sobre o domo. */
   plateiaTransparente: 'rgba(7, 6, 26, 0)',
+  /** Véu do Detalhe e das folhas: baixa as luzes da sala (DESIGN.md, Elevation). */
+  veuSala: 'rgba(4, 3, 14, 0.38)',
   /** Sombra do cartão da sessão. */
   sombra: 'rgba(0, 0, 0, 0.9)',
   // Botão oficial do Google, tema escuro (diretrizes de marca do Google)
@@ -70,6 +72,12 @@ export const medidas = {
   /** Área mínima de toque do Material 3 (48 dp). */
   areaDeToque: 48,
   margemLateral: 20,
+  /** Domo em faixa nas abas Calendário, Avisos e Ajustes (DESIGN.md, Layout). */
+  faixaDoDomo: 124,
+  /** Círculo da data nas listas de eventos (DESIGN.md, Layout). */
+  circuloDaData: 58,
+  /** Linha de lista de eventos (DESIGN.md, Layout). */
+  linhaDaLista: 76,
 } as const;
 
 /** Nomes das fontes carregadas em hooks/useFontesDoApp.ts. */
