@@ -79,6 +79,35 @@ O caminho de um toque em "Entrar":
 
 Os testes de `useLogin.test.ts` conferem a validação sem abrir o app.
 
+## O fluxo de conta
+
+Completado em 30/12/2026. Como configurar o Supabase e o Google: `docs/configurar-login.md`.
+
+```
+src/pages/boas-vindas/          abertura: Google, criar conta, já tenho conta
+src/pages/login/                Entrar (e-mail e senha, Google, Esqueci a senha)
+src/pages/criar-conta/          formulário e, depois, "Confira seu e-mail"
+src/pages/esqueci-a-senha/      folha do Material 3 por cima de Entrar
+src/pages/redefinir-senha/      Senha nova, aberta pelo link do e-mail
+src/components/shared/TelaDeConta   molde das telas de conta (domo, título, formulário)
+src/hooks/useEntrarComGoogle.ts     "Continuar com o Google", usado por três telas
+src/hooks/useLinksDeConta.ts        atende os links dos e-mails que abrem o app
+src/services/auth/authService.ts    Model: criar conta, entrar, Google, senha nova
+src/services/auth/linksDeConta.ts   lê os links que o Supabase devolve
+src/services/auth/regras.ts         regras dos campos (e-mail, 8 caracteres)
+src/services/auth/mensagensDeErro.ts frases de erro, iguais em todas as telas de conta
+```
+
+As frases de erro são texto de tela, mas ficam em `services/auth/` porque quatro ViewModels mostram as mesmas. O Model continua devolvendo só o código; cada ViewModel escolhe a frase e pode trocar alguma para o contexto dele.
+
+Como funciona, em linguagem simples:
+
+- **Links que voltam para o app.** Confirmação de e-mail, senha nova e a janela do Google devolvem a pessoa por um link `estrelario://#access_token=...`. Os dois tokens são o crachá da sessão: `useLinksDeConta` entrega o link ao `authService`, que abre a sessão no Supabase.
+- **Senha nova.** O link já deixa a pessoa logada. Para ela não cair direto no app, o store liga `redefinindoSenha` antes de a sessão chegar, e as rotas protegidas mostram só a tela Senha nova até ela salvar.
+- **Google.** O app abre a janela do próprio Google (Custom Tabs no Android) com o endereço que o Supabase gera, e lê a volta pelo mesmo tipo de link. Funciona no Expo Go e não precisa de biblioteca nativa do Google.
+- **Mesmo e-mail, mesma conta.** O Supabase junta sozinho as formas de entrar com o mesmo e-mail confirmado. Se alguém tenta criar conta com um e-mail que já existe, a tela avisa e manda entrar.
+- **Continuar logado.** O Supabase guarda a sessão no aparelho (AsyncStorage) e a renova enquanto o app está aberto. Ao reabrir, `useSincronizarSessao` lê essa sessão antes de esconder a tela de abertura.
+
 ## Estilo: StyleSheet no jeito Sass + BEM
 
 O React Native não tem CSS nem classes, então a convenção imita o Sass com BEM dentro do `StyleSheet.create`:
@@ -112,6 +141,6 @@ Jest com o preset `jest-expo`. Os testes ficam ao lado do código (`*.test.ts`) 
 ## Próximos passos que esta base deixa prontos
 
 - Trocar as telas provisórias pelas de verdade, seguindo o padrão do login.
-- Ligar o login com Google (precisa de um projeto no Google Cloud e da configuração no Supabase).
+- Configurar o Supabase e o Google para o login funcionar de verdade (`docs/configurar-login.md`).
 - Desenhar o Domo de verdade (hoje é um degradê simples) e as abas no padrão do protótipo.
 - Guardar o local escolhido na conta da pessoa, no Supabase.
