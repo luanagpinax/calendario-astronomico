@@ -3,7 +3,7 @@
 App Android de calendário astronômico: mostra o que vai acontecer no céu da cidade da pessoa e avisa antes.
 Para qualquer pessoa, não só entusiastas. Prioridade: simples, fácil e rápido.
 
-Estado: definição aprovada em 27/12/2026. Base do app em Expo criada em 30/12/2026 (estrutura, tema, rotas e testes). Fluxo de conta completo no código em 30/12/2026 (abertura, entrar, criar conta, Google, esqueci a senha, senha nova, sessão salva), ainda sem Supabase e Google configurados; as outras telas ainda são provisórias. O `index.html` da raiz é um esqueleto antigo de 2024, fora do app.
+Estado: definição aprovada em 27/12/2026. Base do app em Expo criada em 30/12/2026 (estrutura, tema, rotas e testes). Fluxo de conta completo no código em 30/12/2026 (abertura, entrar, criar conta, Google, esqueci a senha, senha nova, sessão salva), ainda sem Supabase e Google configurados. Telas Início, Calendário e Detalhe do evento feitas em 30/12/2026 sobre o motor de eventos. O `index.html` da raiz é um esqueleto antigo de 2024, fora do app.
 O repositório no GitHub ainda se chama `calendario-astronomico`.
 
 ## Primeira versão
@@ -41,6 +41,7 @@ Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login
 - Estilos em BEM: chaves `'bloco'`, `'bloco__elemento'`, `'bloco--modificador'`; tokens no lugar de valores soltos; mixins de `@/theme/mixins` no lugar de `@include`.
 - Login obrigatório feito com rotas protegidas: sem conta, só Abrir, Entrar e Criar conta; com conta e sem local, Escolher local; depois, as abas Início, Calendário, Avisos, Ajustes e o Detalhe do evento.
 - Chaves do Supabase só no `.env` (modelo em `.env.example`), nunca no Git.
+- Telas do céu (30/12/2026): o Domo mostra o astro onde ele está de verdade no céu do local e a cor do céu pela altura do Sol; só a cobertura do Sol no eclipse é simulada, e a tela diz isso. O destaque do Início é o próximo evento visível daqui que não é fase comum da Lua. Chuvas de meteoros fracas ficam fora das listas.
 - Motor de eventos em `src/services/astronomia/` (regras em `docs/motor-de-eventos.md`): superlua pela regra de Nolle (10% mais próximos da faixa perigeu–apogeu); chuva de meteoros "boa" com radiante acima de 30°, 10 ou mais meteoros por hora e sem Lua clara; tabela de chuvas refeita todo ano com a IMO (30/12/2026).
 
 ## Banco de dados
