@@ -40,6 +40,7 @@ Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login
 - Estilos em BEM: chaves `'bloco'`, `'bloco__elemento'`, `'bloco--modificador'`; tokens no lugar de valores soltos; mixins de `@/theme/mixins` no lugar de `@include`.
 - Login obrigatório feito com rotas protegidas: sem conta, só Abrir, Entrar e Criar conta; com conta e sem local, Escolher local; depois, as abas Início, Calendário, Avisos, Ajustes e o Detalhe do evento.
 - Chaves do Supabase só no `.env` (modelo em `.env.example`), nunca no Git.
+- Motor de eventos em `src/services/astronomia/` (regras em `docs/motor-de-eventos.md`): superlua pela regra de Nolle (10% mais próximos da faixa perigeu–apogeu); chuva de meteoros "boa" com radiante acima de 30°, 10 ou mais meteoros por hora e sem Lua clara; tabela de chuvas refeita todo ano com a IMO (30/12/2026).
 
 ## Decisões
 
