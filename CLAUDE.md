@@ -3,7 +3,7 @@
 App Android de calendário astronômico: mostra o que vai acontecer no céu da cidade da pessoa e avisa antes.
 Para qualquer pessoa, não só entusiastas. Prioridade: simples, fácil e rápido.
 
-Estado: definição aprovada em 27/12/2026. Nenhum código do app ainda (o `index.html` é um esqueleto vazio de 2024).
+Estado: definição aprovada em 27/12/2026. Base do app em Expo criada em 30/12/2026 (estrutura, tema, rotas, tela de login de exemplo e testes); as outras telas ainda são provisórias. O `index.html` da raiz é um esqueleto antigo de 2024, fora do app.
 O repositório no GitHub ainda se chama `calendario-astronomico`.
 
 ## Primeira versão
@@ -12,7 +12,7 @@ O repositório no GitHub ainda se chama `calendario-astronomico`.
 - Lista de eclipses, superluas, fases da Lua e chuvas de meteoros
 - Para cada evento: se é visível na localização da pessoa e o melhor horário
 - Alertas configuráveis
-- Login
+- Login obrigatório, com Google ou e-mail e senha
 
 Fora por enquanto: mapa do céu, realidade aumentada, assinatura, iPhone.
 
@@ -23,11 +23,30 @@ Fora por enquanto: mapa do céu, realidade aumentada, assinatura, iPhone.
 - Chuvas de meteoros: tabela anual mantida no projeto, com a fonte anotada
 - Supabase: login e sincronização
 - Alertas: notificações locais agendadas no aparelho
+- Expo Router para as rotas (decisão da Luana, 30/12/2026)
+- Zustand para o estado do app e TanStack Query para os dados do Supabase (30/12/2026)
+- Estilo com StyleSheet do React Native, organizado como Sass + BEM, sempre com os tokens do `DESIGN.md` (30/12/2026)
+- Jest (preset `jest-expo`) para conferir os cálculos de eclipses e fases da Lua contra a NASA e o USNO (30/12/2026)
+
+## Arquitetura
+
+Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login: `docs/arquitetura.md`.
+
+- MVVM: `services/` é o Model (Supabase, login, cálculos), `pages/<tela>/use<Tela>.ts` é o ViewModel, `pages/<tela>/<Tela>Page.tsx` com `<Tela>Page.styles.ts` é a View.
+- `src/app/`: rotas do Expo Router, cada uma só reexporta a tela de `src/pages/`.
+- `src/pages/`: uma pasta por tela ou fluxo (ex.: `login/` com `LoginPage.tsx`, `LoginPage.styles.ts`, `useLogin.ts`).
+- `src/components/global/`: design system (Botao, Campo, Texto...). `src/components/shared/`: componentes reutilizados em mais de uma tela (Domo...).
+- `src/hooks/`: hooks usados por várias telas (sessão em Zustand, fontes). `src/services/`: dados e regras. `src/theme/`: tokens e mixins.
+- Estilos em BEM: chaves `'bloco'`, `'bloco__elemento'`, `'bloco--modificador'`; tokens no lugar de valores soltos; mixins de `@/theme/mixins` no lugar de `@include`.
+- Login obrigatório feito com rotas protegidas: sem conta, só Abrir, Entrar e Criar conta; com conta e sem local, Escolher local; depois, as abas Início, Calendário, Avisos, Ajustes e o Detalhe do evento.
+- Chaves do Supabase só no `.env` (modelo em `.env.example`), nunca no Git.
 
 ## Decisões
 
 - Totalmente grátis no lançamento. Assinatura só em um segundo momento.
-- Sugestão a confirmar: ver eventos sem conta e pedir login só para sincronizar alertas e favoritos.
+- Login obrigatório antes de qualquer informação, com Google ou e-mail e senha; o mesmo e-mail é a mesma conta (Luana, 28/12/2026).
+- O código do app é feito por tarefas do canal stella-dev, que entregam PRs para a Luana fazer merge (30/12/2026). Nada vai direto para a `main`.
+- Design: direção "Planetário" (`DESIGN.md`, `PRODUCT.md`, pasta `design/`). Usar a skill Impeccable em todo o desenvolvimento (pedido da Luana, 30/12/2026).
 - Nome "Estrelário" (checagem de 28/12/2026, preliminar, não é parecer jurídico):
   - Google Play: nenhum app com esse nome, com ou sem acento.
   - INPI: nenhum registro ou pedido nas classes 9 (software/apps) e 42 (serviços de tecnologia).
@@ -55,4 +74,5 @@ Contas pessoais do Google Play criadas após 13/11/2023 exigem teste fechado com
 ## Pendências
 
 - Decidir se mantém o nome "Estrelário" depois de consultar um profissional sobre o risco da classe 41
-- Confirmar a regra de uso sem login
+- Escolher o identificador do app na Google Play (ex.: `com.algumacoisa.estrelario`): fica fixo depois da primeira publicação, então depende da decisão do nome
+- Configurar o login com Google (projeto no Google Cloud ligado ao Supabase)

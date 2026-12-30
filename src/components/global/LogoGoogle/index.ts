@@ -1,0 +1,1 @@
+export { LogoGoogle } from './LogoGoogle';
