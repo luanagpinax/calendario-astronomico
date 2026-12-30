@@ -201,8 +201,32 @@ Como funciona, em linguagem simples:
 - **Primeiro a explicação, depois o Android.** Na primeira vez em "Avisar antes", a folha `permitir-avisos` explica por que o app quer mandar notificações. Só em "Continuar" aparece o pedido do Android. Se a pessoa negar de vez, a aba Avisos mostra o aviso vermelho com "Abrir configurações".
 - **Tocar no aviso** abre o Detalhe do evento. **Sair da conta** cancela os avisos agendados no aparelho; eles continuam guardados na conta.
 
+## Exemplo: Início, Calendário e Detalhe do evento
+
+Feitos em 30/12/2026 a partir do protótipo Planetário.
+
+```
+src/pages/inicio/              próxima sessão em destaque, Próximas sessões, botão do local e da conta
+src/pages/calendario/          mês em grade com os eventos marcados, sessões do mês ou do dia tocado
+src/pages/detalhe-evento/      domo a 44%, relógio do céu, No seu céu, Como ver, imagem com crédito, Avisar antes
+src/components/shared/Domo/    o céu do local: cor pela altura do Sol, estrelas girando, silhueta, astro e arco
+src/components/shared/         ItemDeEvento, DataEmCirculo, EtiquetaDeVisibilidade, Lua (vista do local), AvisoRapido
+src/hooks/useEventosDoLocal.ts eventos deste ano e do próximo no local, sem as chuvas de meteoros fracas
+src/hooks/useReduzirMovimento.ts segue o "Remover animações" do Android
+src/services/ceu/              apresentação dos eventos (etiquetas, frases, datas por extenso), posição dos astros, cor do céu, imagens
+assets/imagens/eventos/        uma foto por tipo de evento, com o crédito em services/ceu/imagens.ts (fontes em design/imagens/CREDITOS.md)
+```
+
+Como funciona, em linguagem simples:
+
+- **Os dados vêm do motor de eventos.** As telas não calculam nada do céu: leem `useEventosDoLocal`, que usa o `useEventosAstronomicos`. As frases que três telas repetem ("Visível daqui", "Melhor às 20:13", "No seu céu") ficam em `services/ceu/apresentacao.ts`.
+- **O destaque do Início** é o próximo evento que dá para ver daqui e que não é uma fase comum da Lua (essas acontecem toda semana). Sem nenhum, o próximo evento.
+- **O Domo mostra o céu de verdade.** A cor do céu sai da altura do Sol no instante mostrado (noite, crepúsculo, dia), e o astro fica onde o Astronomy Engine diz que ele está no céu da cidade: o leste à direita, o oeste à esquerda, a altura de baixo para cima. Só a cobertura do Sol entre o começo e o fim do eclipse é simulada, e a tela diz isso.
+- **O relógio do céu** anda de 5 em 5 minutos enquanto o eclipse acontece ou enquanto a Lua está no céu. No TalkBack é um controle ajustável de 15 em 15 minutos. Chuvas de meteoros e Lua nova mostram só o horário.
+- **A Lua é desenhada como se vê do local**: no hemisfério sul, a crescente fica clara do lado esquerdo.
+- **Imagens:** por enquanto vão os quadros parados. As versões animadas (eclipse e fases) precisam de um leitor de WebP animado que o app ainda não tem.
+
 ## Próximos passos que esta base deixa prontos
 
-- Trocar as telas provisórias pelas de verdade, seguindo o padrão do login.
 - Configurar o Supabase e o Google para o login funcionar de verdade (`docs/configurar-login.md`).
-- Desenhar o Domo de verdade (hoje é um degradê simples) e as abas no padrão do protótipo.
+- Animar o Domo entre as telas (o céu girando na troca de aba e o evento subindo pelo arco ao abrir o Detalhe) e mostrar as imagens animadas.
