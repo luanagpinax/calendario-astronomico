@@ -41,6 +41,18 @@ Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login
 - Estilos em BEM: chaves `'bloco'`, `'bloco__elemento'`, `'bloco--modificador'`; tokens no lugar de valores soltos; mixins de `@/theme/mixins` no lugar de `@include`.
 - Login obrigatório feito com rotas protegidas: sem conta, só Abrir, Entrar e Criar conta; com conta e sem local, Escolher local; depois, as abas Início, Calendário, Avisos, Ajustes e o Detalhe do evento.
 - Chaves do Supabase só no `.env` (modelo em `.env.example`), nunca no Git.
+- Motor de eventos em `src/services/astronomia/` (regras em `docs/motor-de-eventos.md`): superlua pela regra de Nolle (10% mais próximos da faixa perigeu–apogeu); chuva de meteoros "boa" com radiante acima de 30°, 10 ou mais meteoros por hora e sem Lua clara; tabela de chuvas refeita todo ano com a IMO (30/12/2026).
+
+## Banco de dados
+
+Desenhado em 30/12/2026. Projeto do Supabase "Estrelário" criado em 30/12/2026 na organização Pina Dev (plano grátis, região São Paulo, ref `wanfjcejmomzsekvknuq`), com a migração inicial aplicada. O projeto Supabase "Viaggiare" é de outro app e não deve ser usado. Explicação simples: `docs/banco-de-dados.md`. SQL em `supabase/migrations/`, testes em `supabase/tests/`, tipos em `src/services/supabase/banco.types.ts`.
+
+- Tabelas: `perfis` (nome), `locais_escolhidos` (um local por conta), `preferencias_avisos` (antecedência e tipos que entram sozinhos), `avisos_por_evento` (ligado ou desligado evento por evento). Os eventos não ficam no banco.
+- Regras de acesso (RLS) em todas as tabelas: cada pessoa só vê e muda as próprias linhas; sem conta, nada.
+- Conta nova ganha perfil e preferências sozinha (padrões do protótipo: 1 dia antes; eclipses, superluas e chuvas ligados; fases da Lua desligadas).
+- Local guardado arredondado para cerca de 1 km (2 casas decimais) (Luana, 30/12/2026).
+- Excluir conta: `rpc('excluir_minha_conta')` apaga a conta e, em cascata, todos os dados. Toda tabela nova com dados da pessoa precisa de `on delete cascade` e RLS.
+- Identificador de evento: `tipo-AAAA-MM-DD` em minúsculas, a combinar com os cálculos.
 
 ## Decisões
 
@@ -81,3 +93,4 @@ Contas pessoais do Google Play criadas após 13/11/2023 exigem teste fechado com
 - Decidir se mantém o nome "Estrelário" depois de consultar um profissional sobre o risco da classe 41
 - Escolher o identificador do app na Google Play (ex.: `com.algumacoisa.estrelario`): fica fixo depois da primeira publicação, então depende da decisão do nome
 - Configurar o Supabase e o Google para o login funcionar (passo a passo em `docs/configurar-login.md`), incluindo um serviço de e-mail próprio antes do teste fechado
+- Página na web para pedir exclusão de conta sem o app (exigência da Google Play)
