@@ -3,7 +3,7 @@
  *
  * Em linguagem simples: o local fica em dois lugares.
  * - No aparelho (AsyncStorage), para o app abrir direto no céu certo, mesmo sem internet.
- * - Na conta, no Supabase (tabela de perfis), para a pessoa achar o mesmo local
+ * - Na conta, no Supabase (tabela locais_escolhidos), para a pessoa achar o mesmo local
  *   ao entrar em outro celular.
  * Se a internet falhar na hora de salvar, o local fica marcado como pendente
  * no aparelho e vai para a conta na próxima vez que o app abrir.
@@ -15,17 +15,11 @@ import { fusoValido } from './fuso';
 import type { LocalEscolhido } from './tipos';
 
 /**
- * Onde o local fica no banco. Combinado com a tarefa que prepara o banco:
- * uma linha por pessoa em "perfis" (id = id da conta), com estas colunas.
+ * Onde o local fica no banco: tabela "locais_escolhidos", uma linha por conta
+ * (PR #27, docs/banco-de-dados.md). O próprio banco arredonda a posição para
+ * cerca de 1 km e recusa fusos que não existem. Cada pessoa só vê a própria linha (RLS).
  */
-const tabela = 'perfis';
-const colunas = {
-  nome: 'local_nome',
-  latitude: 'local_latitude',
-  longitude: 'local_longitude',
-  fuso: 'local_fuso',
-  atualizadoEm: 'local_atualizado_em',
-} as const;
+const tabela = 'locais_escolhidos';
 
 interface LocalGuardado {
   local: LocalEscolhido;
@@ -72,17 +66,18 @@ async function lerDaConta(usuarioId: string): Promise<LocalEscolhido | null | un
   try {
     const { data, error } = await obterSupabase()
       .from(tabela)
-      .select(`${colunas.nome}, ${colunas.latitude}, ${colunas.longitude}, ${colunas.fuso}`)
-      .eq('id', usuarioId)
+      .select('nome, latitude, longitude, fuso')
+      .eq('usuario_id', usuarioId)
       .maybeSingle();
     if (error) return undefined;
     if (!data) return null;
     const linha = data as Record<string, unknown>;
+    // Colunas numeric podem chegar como texto: converte antes de conferir.
     const local = {
-      nome: linha[colunas.nome],
-      latitude: linha[colunas.latitude],
-      longitude: linha[colunas.longitude],
-      fuso: linha[colunas.fuso],
+      nome: linha.nome,
+      latitude: Number(linha.latitude),
+      longitude: Number(linha.longitude),
+      fuso: linha.fuso,
     };
     return localValido(local) ? local : null;
   } catch {
@@ -96,14 +91,10 @@ async function salvarNaConta(usuarioId: string, local: LocalEscolhido): Promise<
   try {
     const { error } = await obterSupabase()
       .from(tabela)
-      .upsert({
-        id: usuarioId,
-        [colunas.nome]: local.nome,
-        [colunas.latitude]: local.latitude,
-        [colunas.longitude]: local.longitude,
-        [colunas.fuso]: local.fuso,
-        [colunas.atualizadoEm]: new Date().toISOString(),
-      });
+      .upsert(
+        { usuario_id: usuarioId, nome: local.nome, latitude: local.latitude, longitude: local.longitude, fuso: local.fuso },
+        { onConflict: 'usuario_id' },
+      );
     return !error;
   } catch {
     return false;

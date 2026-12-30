@@ -47,7 +47,7 @@ Decidida pela Luana em 30/12/2026. Estudo completo, com exemplo da tela de login
 - Totalmente grátis no lançamento. Assinatura só em um segundo momento.
 - Login obrigatório antes de qualquer informação, com Google ou e-mail e senha; o mesmo e-mail é a mesma conta (Luana, 28/12/2026).
 - Local por GPS: o app pede só a localização aproximada e guarda a posição arredondada para cerca de 1 km, nunca a exata (Luana, 30/12/2026). Na Play, conta como "local aproximado".
-- O local fica no aparelho e na conta (Supabase, tabela `perfis`), e os horários saem no fuso dele.
+- O local fica no aparelho e na conta (Supabase, tabela `locais_escolhidos`, do PR #27), e os horários saem no fuso dele.
 - O código do app é feito por tarefas do canal stella-dev, que entregam PRs para a Luana fazer merge (30/12/2026). Nada vai direto para a `main`.
 - Design: direção "Planetário" (`DESIGN.md`, `PRODUCT.md`, pasta `design/`). Usar a skill Impeccable em todo o desenvolvimento (pedido da Luana, 30/12/2026).
 - Nome "Estrelário" (checagem de 28/12/2026, preliminar, não é parecer jurídico):
