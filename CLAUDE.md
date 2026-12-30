@@ -64,6 +64,7 @@ Desenhado em 30/12/2026. Projeto do Supabase "Estrelário" criado em 30/12/2026 
 - Ajustes (30/12/2026): Céu projetado (leva a Trocar local), fuso, nome e e-mail, forma de entrar (Google, e-mail e senha ou os dois), Sair da conta e Excluir conta, cada um com confirmação numa folha. Sair e Excluir apagam do celular o local guardado e os avisos agendados. Excluir chama a função `excluir_minha_conta` do banco, que apaga a conta e todos os dados dela (exigência da Google Play).
 - O código do app é feito por tarefas do canal stella-dev, que entregam PRs para a Luana fazer merge (30/12/2026). Nada vai direto para a `main`.
 - Design: direção "Planetário" (`DESIGN.md`, `PRODUCT.md`, pasta `design/`). Usar a skill Impeccable em todo o desenvolvimento (pedido da Luana, 30/12/2026).
+- Como os avisos funcionam (30/12/2026, detalhes em `docs/arquitetura.md`): notificações locais agendadas no aparelho (expo-notifications, canal "Avisos de eventos"), no fuso do local escolhido; o aviso antecede o melhor horário no local; ligado tarde demais para a antecedência, avisa na hora do evento; até 50 avisos agendados de cada vez, refeitos a cada abertura do app; uma folha explica as notificações antes do pedido do Android; ao sair da conta, os avisos do aparelho são cancelados.
 - Nome "Estrelário" (checagem de 28/12/2026, preliminar, não é parecer jurídico):
   - Google Play: nenhum app com esse nome, com ou sem acento.
   - INPI: nenhum registro ou pedido nas classes 9 (software/apps) e 42 (serviços de tecnologia).

@@ -171,6 +171,36 @@ src/hooks/useLocalDaConta.ts        procura o local da conta logo depois do logi
 
 Ao entrar, `useLocalDaConta` procura o local que a conta já tem. Enquanto procura, a tela de abertura do Android continua na frente (na abertura do app) ou Escolher local mostra "Abrindo o seu céu…" (logo depois do login). Se achar, as rotas protegidas levam ao Início; se não, a pessoa escolhe.
 
+## Os avisos
+
+Feitos em 30/12/2026. Os avisos são notificações agendadas no próprio celular: tocam mesmo com o app fechado e sem internet. Nenhum servidor manda nada.
+
+```
+src/services/avisos/
+  tipos.ts                 preferências, escolhas por evento e o pouco que um aviso precisa de um evento
+  regras.ts                Model sem aparelho: o evento avisa? quando toca? qual o texto? (testado)
+  deEventos.ts             adaptador do motor de eventos (services/astronomia) para os avisos
+  preferenciasService.ts   Model: guarda as escolhas no aparelho e na conta (Supabase)
+  notificacoesService.ts   Model: permissão do Android, canal e agendamento (expo-notifications)
+src/hooks/
+  usePreferenciasDeAvisos.ts   escolhas da conta (TanStack Query), com mudança na hora
+  usePermissaoDeAvisos.ts      permissão, relida quando o app volta das configurações
+  useAvisoDoEvento.ts          botão "Avisar antes" para Início, Calendário e Detalhe
+  useAvisosStore.ts            permissão e folha aberta ou fechada (Zustand)
+  useAgendaDeAvisos.ts         mantém as notificações em dia; montado no layout raiz
+src/pages/avisos/              aba Avisos: sessões marcadas, Quando avisar, Avisar sozinho
+src/pages/permitir-avisos/     folha (Folha do design system) que explica as notificações antes do pedido do Android; montada no layout raiz
+```
+
+Como funciona, em linguagem simples:
+
+- **Quem avisa.** Um evento avisa se a pessoa tocou em "Avisar antes" nele, ou se o tipo dele está ligado em "Avisar sozinho" e ela não desligou aquele evento (a mesma regra da tabela `avisos_por_evento`, em `docs/banco-de-dados.md`).
+- **Quando toca.** Com a antecedência escolhida antes do melhor horário no local. Se a pessoa liga tarde demais (por exemplo, "1 dia antes" para um evento daqui a 3 horas), toca na hora do evento.
+- **No fuso certo.** O texto diz "Amanhã às 12:59" na hora do local escolhido, não na do celular.
+- **Sempre em dia.** O Android guarda um número limitado de alarmes por app, então ficam agendados só os 50 próximos. `useAgendaDeAvisos` refaz a lista sempre que algo muda (preferências, local, eventos, permissão) e a cada abertura do app.
+- **Primeiro a explicação, depois o Android.** Na primeira vez em "Avisar antes", a folha `permitir-avisos` explica por que o app quer mandar notificações. Só em "Continuar" aparece o pedido do Android. Se a pessoa negar de vez, a aba Avisos mostra o aviso vermelho com "Abrir configurações".
+- **Tocar no aviso** abre o Detalhe do evento. **Sair da conta** cancela os avisos agendados no aparelho; eles continuam guardados na conta.
+
 ## Próximos passos que esta base deixa prontos
 
 - Trocar as telas provisórias pelas de verdade, seguindo o padrão do login.
