@@ -25,7 +25,7 @@ Outras escolhas do arquivo:
 1. **Instale o EAS no seu computador:** `npm install -g eas-cli`.
 2. **Entre na sua conta do Expo:** `eas login` (se não tiver conta, crie em expo.dev).
 3. **Crie o projeto no Expo:** `eas init` na pasta do repositório. Ele cria o projeto "estrelario" em expo.dev e escreve o `projectId` e o `owner` no `app.json`. Esses dados não são segredo e precisam ir para o repositório: mande a mudança do `app.json` num PR ou me passe que eu coloco.
-4. **Escolha o identificador do app** (`android.package`, por exemplo `com.algumacoisa.estrelario`). O primeiro build pergunta e grava no `app.json`. Depois que o app sai na Google Play, ele não muda nunca mais. Vale decidir antes até do build de teste, porque trocar depois cria outra chave de assinatura e obriga a desinstalar o app de teste.
+4. **Identificador do app:** já está no `app.json` (`android.package`: `br.com.estrelario.app`). Ele fica fixo para sempre depois que o app sai na Google Play.
 5. **Cadastre as variáveis do Supabase no Expo.** Em expo.dev, no projeto, abra **Environment variables** e crie as duas, marcando os ambientes **preview** e **production**:
    - `EXPO_PUBLIC_SUPABASE_URL`
    - `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
