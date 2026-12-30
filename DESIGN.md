@@ -206,6 +206,19 @@ Cartões com 24 px, folhas com 30 px no topo, botões em pílula, botões só de
 - **O evento sobe:** ao abrir o Detalhe, o evento nasce no leste e sobe pelo arco até o melhor horário em 1,6 s; se a pessoa mexer no relógio antes, a animação para.
 - **Remover animações:** céu parado, sem cintilar, sem meteoros, domo troca de tamanho na hora e telas trocam por esmaecimento de 180 ms.
 
+## Marca
+
+Nome "Estrelário" decidido pela Luana em 30/12/2026; símbolo **Rastro**, escolhido por ela no mesmo dia. Arquivos, gerador e regras completas em `design/marca/` (README).
+
+- **Símbolo:** quatro rastros de estrelas girando em volta do polo sul celeste, como numa foto de longa exposição, e uma estrela âmbar puxando o rastro de fora. É o mesmo céu que gira no domo. Para 32 px ou menos, o símbolo pequeno (dois rastros grossos).
+- **Nome:** Red Hat Display Bold em curvas, espaço entre letras −1,2%, com o acento do á trocado por um meteoro âmbar. Nunca digitar o nome com a fonte: usar os arquivos.
+- **Versões:** horizontal (principal), vertical, só o nome, símbolo e símbolo pequeno, cada uma para fundo escuro, fundo claro, branca e em tinta (#1A1450).
+- **Cores sobre escuro:** lavanda #B0A0FF, violeta #8E6BFF, violeta suave #6F57D9, âmbar #FFB85C, texto #F2EFFF; céu do ícone #0D0A2C › #231862 › #4532A8. **Sobre claro:** tinta #1A1450, #5B3FD6, #7A5CF0, #A596F0, âmbar tinta #E8892B, papel #F7F5FF.
+- **A regra do projetor vale na marca:** o âmbar fica só na estrela do rastro e no meteoro.
+- **Respiro e tamanho:** 1x livre em volta (x = altura do E); horizontal a partir de 140 px, vertical 80 px, símbolo 40 px; abaixo de 32 px, símbolo pequeno.
+- **Ícone:** Play 512 (`icone/estrelario-icone-play-512.png`), Expo 1024 (`icone/estrelario-icone-1024.png`), adaptativo com frente, fundo e monocromático em 1024 (`icone/adaptativo-*.png`, símbolo dentro da área segura de 66 dp) e ícone de notificação branco (`icone/notificacao-96.png`). Destaque da Play: `destaque/estrelario-destaque-1024x500.png`.
+- **Não fazer:** esticar, trocar cores, girar, aplicar sombra ou brilho, redigitar o nome, usar a versão de fundo escuro em fundo claro.
+
 ## Do's and Don'ts
 
 - Faça: um só domo por app, sempre o do local escolhido.
