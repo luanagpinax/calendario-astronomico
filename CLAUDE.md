@@ -64,11 +64,10 @@ Desenhado em 30/12/2026. Projeto do Supabase "Estrelário" criado em 30/12/2026 
 - Ajustes (30/12/2026): Céu projetado (leva a Trocar local), fuso, nome e e-mail, forma de entrar (Google, e-mail e senha ou os dois), Sair da conta e Excluir conta, cada um com confirmação numa folha. Sair e Excluir apagam do celular o local guardado e os avisos agendados. Excluir chama a função `excluir_minha_conta` do banco, que apaga a conta e todos os dados dela (exigência da Google Play).
 - O código do app é feito por tarefas do canal stella-dev, que entregam PRs para a Luana fazer merge (30/12/2026). Nada vai direto para a `main`.
 - Design: direção "Planetário" (`DESIGN.md`, `PRODUCT.md`, pasta `design/`). Usar a skill Impeccable em todo o desenvolvimento (pedido da Luana, 30/12/2026).
-- Nome "Estrelário" (checagem de 28/12/2026, preliminar, não é parecer jurídico):
+- Nome "Estrelário" decidido pela Luana em 30/12/2026 ("O nome já está decidido e vai ser esse mesmo."). Marca e ícones em `design/marca/`, ligados no `app.json` (ícone, ícone adaptativo e ícone dos avisos). Checagem de 28/12/2026, preliminar, não é parecer jurídico:
   - Google Play: nenhum app com esse nome, com ou sem acento.
   - INPI: nenhum registro ou pedido nas classes 9 (software/apps) e 42 (serviços de tecnologia).
   - Risco: a EDISCA tem "Estrelário" registrado na classe 41 (educação e entretenimento), em vigor até 07/05/2029, e pode se opor por afinidade. Há também um pedido de outra pessoa na classe 43 (restaurantes e hotéis), em análise.
-  - Antes de investir na marca (logo, domínio, divulgação), consultar um profissional de marcas.
 
 ## Dados astronômicos de 2027
 
@@ -92,7 +91,6 @@ Builds pelo EAS (`eas.json`, 30/12/2026): perfil `preview` gera o `.apk` de test
 
 ## Pendências
 
-- Decidir se mantém o nome "Estrelário" depois de consultar um profissional sobre o risco da classe 41
-- Escolher o identificador do app na Google Play (ex.: `com.algumacoisa.estrelario`): fica fixo depois da primeira publicação, então depende da decisão do nome
+- Escolher o identificador do app na Google Play (`android.package` no `app.json`, ex.: `br.com.estrelario.app`): fica fixo depois da primeira publicação e precisa estar no `app.json` antes do primeiro build
 - Configurar o Supabase e o Google para o login funcionar (passo a passo em `docs/configurar-login.md`), incluindo um serviço de e-mail próprio antes do teste fechado
 - Página na web para pedir exclusão de conta sem o app (exigência da Google Play)

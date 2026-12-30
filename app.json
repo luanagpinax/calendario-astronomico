@@ -7,8 +7,14 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#07061A",
+    "icon": "./design/marca/icone/estrelario-icone-1024.png",
     "platforms": ["android"],
     "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./design/marca/icone/adaptativo-frente-1024.png",
+        "backgroundImage": "./design/marca/icone/adaptativo-fundo-1024.png",
+        "monochromeImage": "./design/marca/icone/adaptativo-monocromatico-1024.png"
+      },
       "softwareKeyboardLayoutMode": "resize",
       "blockedPermissions": [
         "android.permission.ACCESS_FINE_LOCATION"
@@ -32,6 +38,7 @@
       [
         "expo-notifications",
         {
+          "icon": "./design/marca/icone/notificacao-96.png",
           "color": "#8E6BFF"
         }
       ],
