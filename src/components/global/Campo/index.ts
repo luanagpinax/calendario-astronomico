@@ -1,1 +1,1 @@
-export { Campo, type CampoProps } from './Campo';
+export { Campo, type CampoProps, type ReferenciaDoCampo } from './Campo';

@@ -27,6 +27,15 @@ export const cores = {
   erroFundo: '#42142A',
   perigo: '#C42A3F',
   branco: '#FFFFFF',
+  // Transparências (valores do protótipo Planetário)
+  /** Fundo do botão "Aviso ligado": âmbar a 10%. */
+  ambarVeu: 'rgba(255, 184, 92, 0.1)',
+  /** Anel de foco dos campos: violeta a 22%. */
+  violetaHalo: 'rgba(142, 107, 255, 0.22)',
+  /** Fundo dos botões redondos sobre o céu: zênite a 55%. */
+  veuCeu: 'rgba(11, 10, 36, 0.55)',
+  /** Sombra do cartão da sessão. */
+  sombra: 'rgba(0, 0, 0, 0.9)',
   // Botão oficial do Google, tema escuro (diretrizes de marca do Google)
   googleFundo: '#131314',
   googleTexto: '#E3E3E3',

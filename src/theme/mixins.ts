@@ -6,7 +6,7 @@
  */
 import type { TextStyle, ViewStyle } from 'react-native';
 
-import { medidas, raios, tipografia, type PapelDeTexto } from './tokens';
+import { cores, medidas, raios, tipografia, type PapelDeTexto } from './tokens';
 
 /** Papel tipográfico do DESIGN.md (família, tamanho, altura de linha). */
 export function texto(papel: PapelDeTexto): TextStyle {
@@ -40,6 +40,6 @@ export function centroEmLinha(): ViewStyle {
 /** Sombra do cartão da sessão: 0 30px 60px -30px rgba(0,0,0,.9). */
 export function sombraCartao(): ViewStyle {
   return {
-    boxShadow: [{ offsetX: 0, offsetY: 30, blurRadius: 60, spreadDistance: -30, color: 'rgba(0, 0, 0, 0.9)' }],
+    boxShadow: [{ offsetX: 0, offsetY: 30, blurRadius: 60, spreadDistance: -30, color: cores.sombra }],
   };
 }

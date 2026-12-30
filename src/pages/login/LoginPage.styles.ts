@@ -18,7 +18,7 @@ export const estilos = StyleSheet.create({
     borderRadius: medidas.botaoIcone / 2,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(11, 10, 36, 0.55)',
+    backgroundColor: cores.veuCeu,
     borderWidth: 1,
     borderColor: cores.linha,
   },
