@@ -40,7 +40,7 @@ Celular Android, uma mão, telas curtas de consulta. À noite, ao ar livre, olho
 
 ## Brand Commitments
 
-- Nome provisório "Estrelário", em risco de marca (classe 41 do INPI): sem logo nem marca desenhada até a decisão. Espaço do logo marcado.
+- Nome "Estrelário" decidido pela Luana em 30/12/2026 (a checagem de marca de 28/12/2026 apontou risco na classe 41 do INPI). Marca com o símbolo Rastro e o meteoro no acento: DESIGN.md, seção Marca, e `design/marca/`.
 - Cor principal roxo, violeta, lilás (Luana, 28/12/2026, reafirmado em 29/12/2026).
 - Textos em português do Brasil.
 - Sensação pedida (Luana, 29/12/2026): imersivo, com animações suaves e fluidas, "como se estivesse flutuando"; disruptivo, mas com navegação simples e fácil; o usuário deve sentir que navega no espaço; textos (UX writing) adaptados a esse conceito.
