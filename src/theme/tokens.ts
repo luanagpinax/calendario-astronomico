@@ -76,6 +76,10 @@ export const medidas = {
   faixaDoDomo: 124,
   /** Linha da lista de ajustes. */
   linhaDeAjuste: 64,
+  /** Círculo da data nas listas de eventos (DESIGN.md, Layout). */
+  circuloDaData: 58,
+  /** Linha de lista de eventos (DESIGN.md, Layout). */
+  linhaDaLista: 76,
 } as const;
 
 /** Nomes das fontes carregadas em hooks/useFontesDoApp.ts. */
